@@ -1,37 +1,49 @@
 ---
 import BaseLayout from "../../components/layout/BaseLayout.astro";
-import { coveredYears } from "../../config/site";
-import { CANTONS } from "../../domain/holidays/cantons";
+import CantonBadges from "../../components/layout/CantonBadges.astro";
+import FlapWord from "../../components/layout/FlapWord.astro";
+import { coveredYears, defaultYear } from "../../config/site";
 
-const years = coveredYears(new Date());
+const today = new Date();
+const years = coveredYears(today);
+const year = defaultYear(today);
 ---
 
 <BaseLayout
   title="Brückentage in der Schweiz"
   description="Brückentage für alle 26 Kantone: mit welchen Ferientagen du rund um die Feiertage am längsten frei hast."
 >
-  <h1 class="text-3xl font-semibold sm:text-4xl">Brückentage in der Schweiz</h1>
-  <p class="mt-3 max-w-prose text-muted">
-    Wähle Jahr und Kanton. Du siehst die Feiertage und mit welchen Ferientagen du rund um sie am längsten frei hast.
+  <h1 class="font-display text-6xl leading-[0.9] font-bold sm:text-8xl">Brückentage</h1>
+  <p class="mt-5 max-w-prose text-lg text-muted">
+    Für jeden Kanton und jedes Jahr: die Feiertage und mit welchen Ferientagen du rund um sie am längsten frei hast.
   </p>
-  <div class="mt-10 grid gap-10 md:grid-cols-3">
-    {years.map((year) => (
-      <section aria-labelledby={`year-${String(year)}`}>
-        <h2 id={`year-${String(year)}`} class="border-b border-ink pb-2 text-xl font-semibold">
-          <a href={`/brueckentage/${String(year)}/`} class="hover:text-vacation">
-            {year}
-          </a>
-        </h2>
-        <ul class="mt-3 columns-2 gap-6">
-          {CANTONS.map((canton) => (
-            <li class="py-0.5">
-              <a href={`/brueckentage/${String(year)}/${canton.slug}/`} class="hover:text-vacation hover:underline">
-                {canton.name}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
+
+  <ul class="mt-12 grid gap-4 sm:grid-cols-3">
+    {years.map((each) => (
+      <li>
+        <a
+          href={`/brueckentage/${String(each)}/`}
+          class="group block rounded-2xl bg-board p-5 text-flap-text shadow-xl shadow-board/20 transition-transform hover:-translate-y-1 sm:p-6"
+        >
+          <span class="text-[2.6rem] sm:text-[2.2rem] lg:text-[3rem]">
+            <FlapWord word={String(each)} />
+          </span>
+          <span class="mt-4 flex items-center justify-between font-display text-lg font-semibold">
+            <span>Alle 26 Kantone</span>
+            <span class="text-abfahrt transition-transform group-hover:translate-x-1" aria-hidden="true">
+              ›
+            </span>
+          </span>
+          <span class="sr-only">Brückentage {each}</span>
+        </a>
+      </li>
     ))}
-  </div>
+  </ul>
+
+  <section aria-labelledby="cantons-heading" class="mt-24 sm:mt-32">
+    <h2 id="cantons-heading" data-reveal class="mb-8 font-display text-4xl leading-none font-bold sm:text-6xl">
+      Kantone {year}
+    </h2>
+    <CantonBadges year={year} />
+  </section>
 </BaseLayout>

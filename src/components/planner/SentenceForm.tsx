@@ -18,7 +18,7 @@ type Props = {
 };
 
 const FIELD =
-  "appearance-none rounded-none border-b-2 border-ink bg-transparent pr-7 font-semibold text-ink hover:border-vacation focus-visible:border-vacation";
+  "appearance-none rounded-md border-b-[0.07em] border-ink bg-transparent px-[0.12em] font-extrabold text-ink transition-colors hover:bg-abfahrt focus-visible:bg-abfahrt";
 
 /**
  * A select styled to sit inside the sentence.
@@ -28,10 +28,13 @@ const FIELD =
  */
 const InlineSelect = ({ children, ...props }: ComponentProps<"select"> & { children: ReactNode }): ReactElement => (
   <span className="relative inline-block">
-    <select {...props} className={`${FIELD} [field-sizing:content] max-w-full`}>
+    <select {...props} className={`${FIELD} [field-sizing:content] max-w-full pr-[0.75em]`}>
       {children}
     </select>
-    <IconChevron aria-hidden="true" className="pointer-events-none absolute top-1/2 right-0 size-5 -translate-y-1/2" />
+    <IconChevron
+      aria-hidden="true"
+      className="pointer-events-none absolute top-1/2 right-[0.05em] size-[0.6em] -translate-y-1/2 stroke-[2.5]"
+    />
   </span>
 );
 
@@ -47,7 +50,7 @@ export const SentenceForm = (props: Props): ReactElement => {
 
   return (
     <form
-      className="text-2xl leading-[1.9] text-balance sm:text-3xl sm:leading-[1.8]"
+      className="font-display text-[2.625rem] leading-[1.18] font-light tracking-tight text-balance sm:text-6xl lg:text-[5.25rem] lg:leading-[1.08]"
       onSubmit={(event) => {
         event.preventDefault();
       }}
@@ -108,7 +111,7 @@ export const SentenceForm = (props: Props): ReactElement => {
           onBlur={() => {
             setDraft(null);
           }}
-          className={`${FIELD} w-[2.6em] [appearance:textfield] pr-0 text-center tabular [&::-webkit-inner-spin-button]:appearance-none`}
+          className={`${FIELD} w-[1.9em] [appearance:textfield] text-center tabular [&::-webkit-inner-spin-button]:appearance-none`}
         />{" "}
         Ferientage
       </label>{" "}
@@ -128,7 +131,11 @@ export const SentenceForm = (props: Props): ReactElement => {
         </InlineSelect>
       </label>
       .
-      {canton.regions.length > 1 && <p className="mt-3 text-base leading-normal text-muted">Gilt für: {region.name}</p>}
+      {canton.regions.length > 1 && (
+        <p className="mt-4 font-sans text-base leading-normal font-normal tracking-normal text-muted">
+          Gilt für: {region.name}
+        </p>
+      )}
     </form>
   );
 };

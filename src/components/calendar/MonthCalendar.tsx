@@ -37,8 +37,8 @@ type DayLook = { className: string; label?: string | undefined };
 const lookOf = (day: PlannerDay, isVacation: boolean, isInBlock: boolean): DayLook => {
   if (isVacation) {
     return day.kind === "halfHoliday"
-      ? { className: "bg-vacation text-paper font-semibold", label: `Halber Ferientag, ${day.holidayName ?? ""}` }
-      : { className: "bg-vacation text-paper font-semibold", label: "Ferientag" };
+      ? { className: "bg-abfahrt font-bold text-ink", label: `Halber Ferientag, ${day.holidayName ?? ""}` }
+      : { className: "bg-abfahrt font-bold text-ink", label: "Ferientag" };
   }
   if (day.kind === "holiday") {
     return { className: "bg-holiday-soft text-holiday font-semibold", label: day.holidayName };
@@ -49,7 +49,7 @@ const lookOf = (day: PlannerDay, isVacation: boolean, isInBlock: boolean): DayLo
       label: `Halber Feiertag, ${day.holidayName ?? ""}`,
     };
   }
-  if (isInBlock) return { className: "bg-vacation-soft", label: day.holidayName };
+  if (isInBlock) return { className: "bg-abfahrt-soft", label: day.holidayName };
   return { className: day.kind === "weekend" ? "bg-weekend text-muted" : "", label: day.holidayName };
 };
 
@@ -60,7 +60,7 @@ const lookOf = (day: PlannerDay, isVacation: boolean, isInBlock: boolean): DayLo
  */
 export const MonthCalendar = ({ year, month, days, vacation, inBlock }: Props): ReactElement => (
   <table className="w-full table-fixed border-collapse text-center tabular">
-    <caption className="pb-1.5 text-left font-semibold capitalize">
+    <caption className="pb-2 text-left font-display text-lg font-semibold capitalize sm:text-xl">
       {MONTH_NAME.format(new Date(Date.UTC(year, month - 1, 1)))}
     </caption>
     <thead>

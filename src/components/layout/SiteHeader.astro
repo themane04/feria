@@ -1,4 +1,6 @@
 ---
+import FlapWord from "./FlapWord.astro";
+
 const LINKS = [
   { href: "/", label: "Planer" },
   { href: "/brueckentage/", label: "Brückentage" },
@@ -9,20 +11,22 @@ const path = Astro.url.pathname;
 const isCurrent = (href: string): boolean => (href === "/" ? path === "/" : path.startsWith(href));
 ---
 
-<header class="border-b border-line">
-  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 py-4 sm:px-8">
-    <a href="/" class="flex items-center gap-2.5 text-lg font-bold tracking-tight">
-      <img src="/favicon.svg" alt="" width="24" height="24" />
+<header>
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-3 px-5 py-5 sm:px-8">
+    <a href="/" class="group flex items-center gap-3 font-display text-xl font-bold tracking-tight">
+      <span class="rounded-md bg-board p-1 text-[1.05rem] text-abfahrt transition-transform group-hover:-rotate-3">
+        <FlapWord word="F" />
+      </span>
       Ferienplaner
     </a>
     <nav aria-label="Hauptnavigation">
-      <ul class="flex gap-5 sm:gap-7">
+      <ul class="flex gap-1 font-display text-lg font-semibold">
         {LINKS.map((link) => (
           <li>
             <a
               href={link.href}
               aria-current={isCurrent(link.href) ? "page" : undefined}
-              class="text-muted underline-offset-[6px] hover:text-ink aria-[current=page]:text-ink aria-[current=page]:underline aria-[current=page]:decoration-2"
+              class="rounded-md px-2.5 py-1 text-muted transition-colors hover:text-ink aria-[current=page]:bg-ink aria-[current=page]:text-sheet"
             >
               {link.label}
             </a>

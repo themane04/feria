@@ -47,7 +47,7 @@ test("the planner updates the plan and the link", async ({ page }) => {
   const days = page.getByRole("spinbutton", { name: /Ferientage/ });
   await days.fill("3");
   await expect(page).toHaveURL(/\?kanton=tessin&tage=3$/);
-  await expect(page.getByRole("heading", { level: 2, name: /aus 3 Ferientagen/ })).toBeVisible();
+  await expect(page.getByRole("region", { name: /Dein Ferienfahrplan/ })).toContainText("Mit 3 Ferientagen");
 
   await page.reload();
   await expect(page.getByRole("combobox", { name: /Kanton/ })).toHaveValue("TI");
@@ -56,7 +56,7 @@ test("the planner updates the plan and the link", async ({ page }) => {
 test("the plan downloads as a calendar file", async ({ page }) => {
   await page.goto("/?tage=5");
   const download = page.waitForEvent("download");
-  await page.getByRole("button", { name: "In den Kalender übernehmen" }).click();
+  await page.getByRole("button", { name: "In den Kalender laden" }).click();
   const file = await download;
   expect(file.suggestedFilename()).toMatch(/^ferien-zuerich-\d{4}\.ics$/);
   const stream = await file.createReadStream();

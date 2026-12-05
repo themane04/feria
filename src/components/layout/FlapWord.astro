@@ -1,0 +1,17 @@
+---
+// A word on static split-flap cells, for places where nothing changes (logo, footer).
+import { graphemes } from "../../lib/graphemes";
+
+type Props = {
+  word: string;
+  class?: string;
+};
+
+const { word, class: className = "" } = Astro.props;
+---
+
+<span aria-hidden="true" class:list={["inline-flex gap-[0.08em]", className]}>
+  {graphemes(word.toUpperCase()).map((character) => (
+    <span class="flap">{character}</span>
+  ))}
+</span>

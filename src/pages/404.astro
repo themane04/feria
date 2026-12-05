@@ -1,18 +1,31 @@
 ---
 import BaseLayout from "../components/layout/BaseLayout.astro";
+import FlapWord from "../components/layout/FlapWord.astro";
 ---
 
 <BaseLayout title="Seite nicht gefunden" noindex>
-  <h1 class="text-3xl font-semibold sm:text-4xl">Diese Seite gibt es nicht</h1>
-  <p class="mt-3 max-w-prose text-muted">
-    Vielleicht ist der Link veraltet. Brückentage gibt es jeweils für das laufende und die zwei folgenden Jahre.
-  </p>
-  <p class="mt-8 flex flex-wrap gap-4">
-    <a href="/" class="rounded-md bg-ink px-5 py-3 font-semibold text-paper hover:bg-vacation">
-      Zum Planer
-    </a>
-    <a href="/brueckentage/" class="rounded-md px-5 py-3 font-semibold ring-1 ring-line hover:ring-ink">
-      Alle Brückentage
-    </a>
-  </p>
+  <div class="rounded-2xl bg-board p-5 text-flap-text shadow-2xl shadow-board/30 sm:p-8">
+    <p class="border-b border-flap pb-3 font-display text-2xl font-bold text-abfahrt sm:text-3xl">Abfahrt</p>
+    <p class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-[1.6rem] sm:text-[3rem]">
+      <FlapWord word="404" />
+      <span class="text-board-red">
+        <FlapWord word="Fällt aus" />
+      </span>
+    </p>
+    <h1 class="mt-8 font-display text-3xl font-bold sm:text-5xl">Diese Seite gibt es nicht</h1>
+    <p class="mt-3 max-w-prose text-board-dim">
+      Vielleicht ist der Link veraltet. Brückentage gibt es jeweils für das laufende und die zwei folgenden Jahre.
+    </p>
+    <p class="mt-8 flex flex-wrap gap-3">
+      <a href="/" class="rounded-lg bg-abfahrt px-5 py-3 font-semibold text-ink transition-colors hover:bg-flap-text">
+        Zum Planer
+      </a>
+      <a
+        href="/brueckentage/"
+        class="rounded-lg px-5 py-3 font-semibold text-flap-text ring-1 ring-board-dim transition-colors hover:ring-flap-text"
+      >
+        Alle Brückentage
+      </a>
+    </p>
+  </div>
 </BaseLayout>

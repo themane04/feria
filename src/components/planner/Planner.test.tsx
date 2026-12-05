@@ -22,7 +22,9 @@ describe("Planner", () => {
     renderPlanner();
     expect(screen.getByRole("combobox", { name: /Kanton/ })).toHaveValue("ZH");
     expect(screen.getByRole("spinbutton", { name: /Ferientage/ })).toHaveValue(20);
-    expect(screen.getByRole("heading", { level: 2, name: /So werden aus 20 Ferientagen/ })).toBeInTheDocument();
+    const board = screen.getByRole("region", { name: "Dein Ferienfahrplan 2027" });
+    expect(within(board).getByText("Mit 20 Ferientagen")).toBeInTheDocument();
+    expect(within(board).getAllByRole("listitem").length).toBeGreaterThan(0);
   });
 
   it("restores a shared link", () => {
@@ -30,7 +32,7 @@ describe("Planner", () => {
     renderPlanner();
     expect(screen.getByRole("combobox", { name: /Kanton/ })).toHaveValue("GE");
     expect(screen.getByRole("combobox", { name: /Jahr/ })).toHaveValue("2028");
-    expect(screen.getByRole("heading", { level: 2, name: /aus 1 Ferientag/ })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Dein Ferienfahrplan 2028" })).toHaveTextContent("Mit 1 Ferientag");
   });
 
   it("writes every change to the URL", async () => {
@@ -41,7 +43,7 @@ describe("Planner", () => {
     await user.clear(days);
     await user.type(days, "5");
     expect(globalThis.location.search).toBe("?kanton=bern&tage=5");
-    expect(screen.getByRole("heading", { level: 2, name: /aus 5 Ferientagen/ })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Dein Ferienfahrplan 2027" })).toHaveTextContent("Mit 5 Ferientagen");
   });
 
   it("offers the regions of split cantons and resets them on canton change", async () => {
@@ -59,10 +61,12 @@ describe("Planner", () => {
     const user = userEvent.setup();
     globalThis.history.replaceState(null, "", "/?tage=1");
     renderPlanner();
+    const board = screen.getByRole("region", { name: "Dein Ferienfahrplan 2027" });
+    expect(board).toHaveTextContent("5 Tage frei");
     const holidays = screen.getByRole("group", { name: /Welche Feiertage/ });
     await user.click(within(holidays).getByRole("checkbox", { name: /Karfreitag/ }));
     expect(globalThis.location.search).toBe("?tage=1&ohne=karfreitag");
-    expect(screen.queryByText(/Karfreitag, Ostermontag/)).not.toBeInTheDocument();
+    expect(board).not.toHaveTextContent("5 Tage frei");
     expect(within(holidays).getByRole("checkbox", { name: /Bundesfeier/ })).toBeDisabled();
   });
 });

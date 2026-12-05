@@ -31,26 +31,30 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#ffffff" />
+    <meta name="theme-color" content="#eef0f2" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="de_CH" />
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <Font cssVariable="--font-source-sans" preload={[{ subset: "latin", weight: "200 900", style: "normal" }]} />
+    <Font cssVariable="--font-source-sans" preload />
+    <Font cssVariable="--font-sofia-condensed" preload />
   </head>
   <body class="flex flex-col">
     <a
       href="#main"
-      class="sr-only rounded-md bg-ink px-4 py-2 font-semibold text-paper focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-10"
+      class="sr-only rounded-md bg-ink px-4 py-2 font-semibold text-sheet focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-10"
     >
       Zum Inhalt springen
     </a>
     <SiteHeader />
-    <main id="main" class="mx-auto w-full max-w-6xl flex-1 px-5 pt-10 pb-20 sm:px-8 sm:pt-14">
+    <main id="main" class="mx-auto w-full max-w-6xl flex-1 px-5 pt-8 sm:px-8 sm:pt-12">
       <slot />
     </main>
     <SiteFooter />
+    <script>
+      import "../../scripts/motion";
+    </script>
   </body>
 </html>

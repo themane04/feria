@@ -17,6 +17,7 @@ export type Block = {
   /** Vacation days needed, half days count 0.5. */
   vacationDays: number;
   freeDays: number;
+  /** Holidays on working days inside the block. */
   holidayNames: string[];
 };
 

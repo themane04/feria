@@ -1,22 +1,57 @@
 @import "tailwindcss";
+@import "lenis/dist/lenis.css";
 
 @theme {
   --font-sans: var(--font-source-sans), system-ui, sans-serif;
+  --font-display: var(--font-sofia-condensed), "Arial Narrow", sans-serif;
 
-  /* Surfaces and text */
-  --color-paper: #ffffff;
-  --color-ink: #17202a;
-  --color-muted: #56616d;
-  --color-line: #d9dee4;
-  --color-weekend: #eef1f4;
+  /* The station: platform paper, ink, rules */
+  --color-paper: #eef0f2;
+  --color-sheet: #ffffff;
+  --color-ink: #12171e;
+  --color-muted: #525a64;
+  --color-line: #d3d8de;
+  --color-weekend: #e2e5e9;
 
-  /* Meaning: red is only ever a holiday, blue only ever a vacation day */
-  --color-holiday: #c8261b;
-  --color-holiday-soft: #fbe4e2;
-  --color-vacation: #1d5fa8;
-  --color-vacation-soft: #e3edf8;
+  /* The departure board, an object that stays dark */
+  --color-board: #0d141c;
+  --color-flap: #1b2531;
+  --color-flap-text: #f3f1e8;
+  --color-board-dim: #93a0ad;
+  --color-board-red: #ff5a5f;
 
-  --color-focus: #1d5fa8;
+  /* Meaning: yellow is a vacation day (the departure), red a holiday */
+  --color-abfahrt: #ffcc1a;
+  --color-abfahrt-soft: #fff0b3;
+  --color-holiday: #b51d25;
+  --color-holiday-soft: #fbe2e3;
+
+  --color-focus: #12171e;
+
+  --animate-stamp: stamp 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+  --animate-ticket-out: ticket-out 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+
+  @keyframes stamp {
+    from {
+      opacity: 0;
+      transform: rotate(-14deg) scale(1.8);
+    }
+    to {
+      opacity: 1;
+      transform: rotate(-8deg) scale(1);
+    }
+  }
+
+  @keyframes ticket-out {
+    from {
+      transform: translateY(-1.25rem);
+      clip-path: inset(0 0 100% 0);
+    }
+    to {
+      transform: none;
+      clip-path: inset(0 0 0 0);
+    }
+  }
 }
 
 @layer base {
@@ -34,7 +69,7 @@
   }
 
   ::selection {
-    @apply bg-vacation-soft;
+    @apply bg-abfahrt;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -47,6 +82,54 @@
   }
 }
 
+/* Page changes slide like the next board page; browsers without view transitions just navigate. */
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation: 0.25s ease-in both page-out;
+  }
+
+  ::view-transition-new(root) {
+    animation: 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both page-in;
+  }
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-0.75rem);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
 @utility tabular {
   font-variant-numeric: tabular-nums;
+}
+
+/* One character cell of the split-flap board: two halves with a hinge line. */
+@utility flap {
+  @apply relative inline-flex h-[1.36em] w-[0.86em] items-center justify-center rounded-[0.12em] bg-flap font-display text-[1.08em] leading-none font-bold text-flap-text uppercase;
+  background-image: linear-gradient(to bottom, rgb(255 255 255 / 0.06) 0 50%, rgb(0 0 0 / 0.18) 50% 100%);
+  box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.45);
+
+  &::after {
+    @apply absolute inset-x-0 top-1/2 h-px bg-board/80;
+    content: "";
+  }
+}
+
+/* The perforated edge of the ticket. */
+@utility perforation {
+  background-image: radial-gradient(circle at center, var(--color-paper) 0.32rem, transparent 0.34rem);
+  background-size: 100% 1.1rem;
+  background-position: center;
 }

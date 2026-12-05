@@ -6,8 +6,11 @@ The site is in German, the language of most of its users.
 
 ## What it does
 
+The site is built like a Swiss station: your breaks are departures on a split-flap board, the year is a timetable
+poster, every holiday is a stop on a line, and the plan comes as a ticket for your calendar.
+
 - **Planner:** "Ich arbeite im Kanton Bern und habe 20 Ferientage im Jahr 2027." The planner answers with the best vacation blocks, a year calendar and a calendar file (.ics) to import.
-- **Bridge days:** a static page per canton and year with the holidays and the short opportunities around them (at most four vacation days each).
+- **Bridge days:** a static page per canton and year with the holidays and the short opportunities around them (at most four vacation days each), plus a yearly ranking of the cantons.
 - **Shareable:** every setting lives in the URL, so a plan can be bookmarked or sent as a link.
 - **Private:** everything is calculated in the browser. No cookies, no tracking, no third-party requests.
 
@@ -43,7 +46,9 @@ To run the end-to-end tests with an installed Chrome instead of Playwright's bro
 
 ## Stack
 
-Astro 7 with a single React 19 island (React Compiler), Tailwind CSS 4, TypeScript in strictest mode. Static output with a hashed Content Security Policy. Fonts are self-hosted.
+Astro 7 with React 19 islands (React Compiler) for the planner and the departure boards, Tailwind CSS 4, GSAP and
+Lenis for motion, TypeScript in strictest mode. Static output with a hashed Content Security Policy. Fonts (Source
+Sans 3, Sofia Sans Condensed) are self-hosted. All motion respects reduced-motion settings.
 
 ```
 src/

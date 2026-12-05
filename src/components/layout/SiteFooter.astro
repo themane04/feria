@@ -1,30 +1,43 @@
 ---
 import { formatDate } from "../../domain/calendar/formatDate";
 import { DATA_AS_OF } from "../../domain/holidays/cantons";
+
+import FlapWord from "./FlapWord.astro";
 ---
 
-<footer class="border-t border-line text-sm text-muted">
-  <div class="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 sm:flex-row sm:justify-between sm:px-8">
-    <p class="max-w-prose">
-      Feiertage nach SECO, Bundesamt für Justiz und kantonalem Recht, Stand {formatDate(DATA_AS_OF, "date")}. Ohne
-      Gewähr: Massgebend sind dein Arbeitsvertrag und das Recht deines Kantons.
+<footer class="mt-24 bg-board text-board-dim sm:mt-32">
+  <div class="mx-auto max-w-6xl px-5 pt-14 pb-8 sm:px-8">
+    <div class="grid gap-10 text-sm sm:grid-cols-[1fr_auto]">
+      <p class="max-w-prose">
+        Feiertage nach SECO, Bundesamt für Justiz und kantonalem Recht, Stand {formatDate(DATA_AS_OF, "date")}. Ohne
+        Gewähr: Massgebend sind dein Arbeitsvertrag und das Recht deines Kantons.
+      </p>
+      <ul class="flex flex-wrap gap-x-6 gap-y-2 font-display text-base font-semibold text-flap-text">
+        <li>
+          <a href="/brueckentage/" class="hover:text-abfahrt">
+            Brückentage
+          </a>
+        </li>
+        <li>
+          <a href="/methodik/" class="hover:text-abfahrt">
+            So rechnen wir
+          </a>
+        </li>
+        <li>
+          <a href="/impressum/" class="hover:text-abfahrt">
+            Impressum
+          </a>
+        </li>
+        <li>
+          <a href="/datenschutz/" class="hover:text-abfahrt">
+            Datenschutz
+          </a>
+        </li>
+      </ul>
+    </div>
+    <p class="mt-14 text-[min(calc((100vw-2.5rem)/12.3),5.6rem)] text-flap-text">
+      <FlapWord word="Ferienplaner" />
+      <span class="sr-only">Ferienplaner Schweiz</span>
     </p>
-    <ul class="flex shrink-0 gap-5">
-      <li>
-        <a href="/methodik/" class="hover:text-ink hover:underline">
-          So rechnen wir
-        </a>
-      </li>
-      <li>
-        <a href="/impressum/" class="hover:text-ink hover:underline">
-          Impressum
-        </a>
-      </li>
-      <li>
-        <a href="/datenschutz/" class="hover:text-ink hover:underline">
-          Datenschutz
-        </a>
-      </li>
-    </ul>
   </div>
 </footer>

@@ -20,7 +20,8 @@ export default defineConfig({
     { name: "mobile", use: { ...devices["Pixel 7"] } },
   ],
   webServer: {
-    command: "npm run build && npm run preview -- --port 4321",
+    // --ignore-lock: a preview left running by hand must not stop the test server from starting (Astro 7 lock file).
+    command: "npm run build && npm run preview -- --port 4321 --ignore-lock",
     url: "http://localhost:4321",
     reuseExistingServer: !isCi,
     timeout: 120_000,

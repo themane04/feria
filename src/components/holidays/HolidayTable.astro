@@ -6,9 +6,10 @@ import type { ResolvedHoliday } from "../../domain/holidays/types";
 type Props = {
   holidays: readonly ResolvedHoliday[];
   caption: string;
+  place: string;
 };
 
-const { holidays, caption } = Astro.props;
+const { holidays, caption, place } = Astro.props;
 
 const kindOf = (holiday: ResolvedHoliday): string => {
   if (holiday.id === "bundesfeier") return "Bundesfeiertag";
@@ -19,33 +20,40 @@ const kindOf = (holiday: ResolvedHoliday): string => {
 };
 ---
 
-<table class="w-full border-collapse text-left">
-  <caption class="mb-3 text-left text-xl font-semibold">{caption}</caption>
-  <thead class="text-sm text-muted">
-    <tr class="border-b border-ink">
-      <th scope="col" class="py-2 pr-6 font-normal">
-        Datum
-      </th>
-      <th scope="col" class="py-2 pr-6 font-normal">
-        Feiertag
-      </th>
-      <th scope="col" class="py-2 font-normal">
-        Art
-      </th>
-    </tr>
-  </thead>
-  <tbody>
-    {holidays.map((holiday) => (
-      <tr class="border-b border-line align-baseline">
-        <td class="py-2.5 pr-6 whitespace-nowrap tabular">
-          {formatDate(holiday.date, "medium")}
-          {isWeekend(holiday.date) && <span class="block text-sm text-muted">Wochenende</span>}
-        </td>
-        <th scope="row" class="py-2.5 pr-6 font-semibold">
-          {holiday.name}
+<div class="overflow-hidden rounded-2xl bg-sheet shadow-sm ring-1 ring-line">
+  <table class="w-full border-collapse text-left">
+    <caption class="bg-abfahrt px-5 py-3 text-left sm:px-8 sm:py-4">
+      <span class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <span class="font-display text-2xl font-bold sm:text-3xl">{caption}</span>
+        <span class="font-display text-lg font-semibold">{place}</span>
+      </span>
+    </caption>
+    <thead class="text-sm text-muted">
+      <tr class="border-b-2 border-ink">
+        <th scope="col" class="py-3 pr-4 pl-5 font-normal sm:pl-8">
+          Datum
         </th>
-        <td class="py-2.5 text-muted">{kindOf(holiday)}</td>
+        <th scope="col" class="py-3 pr-4 font-normal">
+          Feiertag
+        </th>
+        <th scope="col" class="py-3 pr-5 font-normal sm:pr-8">
+          Art
+        </th>
       </tr>
-    ))}
-  </tbody>
-</table>
+    </thead>
+    <tbody>
+      {holidays.map((holiday) => (
+        <tr class="border-b border-line align-baseline last:border-b-0">
+          <td class="py-3 pr-4 pl-5 font-display text-lg whitespace-nowrap tabular sm:pl-8">
+            {formatDate(holiday.date, "medium")}
+            {isWeekend(holiday.date) && <span class="block font-sans text-sm text-muted">Wochenende</span>}
+          </td>
+          <th scope="row" class="py-3 pr-4 font-display text-lg font-semibold">
+            {holiday.name}
+          </th>
+          <td class="py-3 pr-5 text-sm text-muted sm:pr-8">{kindOf(holiday)}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>
