@@ -1,0 +1,56 @@
+---
+import { Font } from "astro:assets";
+
+import { SITE_DESCRIPTION, SITE_NAME } from "../../config/site";
+
+import "../../styles/global.css";
+import SiteFooter from "./SiteFooter.astro";
+import SiteHeader from "./SiteHeader.astro";
+
+type Props = {
+  /** Page title without the site name. Leave out on the home page. */
+  title?: string;
+  description?: string;
+  /** Keep the page out of search results, e.g. the 404 page. */
+  noindex?: boolean;
+};
+
+const { title, description = SITE_DESCRIPTION, noindex = false } = Astro.props;
+const fullTitle = title === undefined ? SITE_NAME : `${title} | ${SITE_NAME}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="de-CH">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="de_CH" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <Font cssVariable="--font-source-sans" preload={[{ subset: "latin", weight: "200 900", style: "normal" }]} />
+  </head>
+  <body class="flex flex-col">
+    <a
+      href="#main"
+      class="sr-only rounded-md bg-ink px-4 py-2 font-semibold text-paper focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-10"
+    >
+      Zum Inhalt springen
+    </a>
+    <SiteHeader />
+    <main id="main" class="mx-auto w-full max-w-6xl flex-1 px-5 pt-10 pb-20 sm:px-8 sm:pt-14">
+      <slot />
+    </main>
+    <SiteFooter />
+  </body>
+</html>

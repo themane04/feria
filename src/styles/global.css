@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-source-sans), system-ui, sans-serif;
+
+  /* Surfaces and text */
+  --color-paper: #ffffff;
+  --color-ink: #17202a;
+  --color-muted: #56616d;
+  --color-line: #d9dee4;
+  --color-weekend: #eef1f4;
+
+  /* Meaning: red is only ever a holiday, blue only ever a vacation day */
+  --color-holiday: #c8261b;
+  --color-holiday-soft: #fbe4e2;
+  --color-vacation: #1d5fa8;
+  --color-vacation-soft: #e3edf8;
+
+  --color-focus: #1d5fa8;
+}
+
+@layer base {
+  html {
+    @apply bg-paper font-sans text-ink antialiased;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    @apply min-h-dvh text-[1.0625rem] leading-relaxed;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-focus;
+  }
+
+  ::selection {
+    @apply bg-vacation-soft;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}

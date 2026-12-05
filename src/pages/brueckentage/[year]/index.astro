@@ -1,0 +1,76 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+
+import BaseLayout from "../../../components/layout/BaseLayout.astro";
+import { coveredYears } from "../../../config/site";
+import { formatDate } from "../../../domain/calendar/formatDate";
+import { CANTONS } from "../../../domain/holidays/cantons";
+import { resolveHolidays } from "../../../domain/holidays/resolveHolidays";
+import { defaultActiveIds } from "../../../domain/planner/defaultActiveIds";
+import { planYear } from "../../../domain/planner/planYear";
+import { formatDays } from "../../../lib/formatDays";
+
+export const getStaticPaths = (() =>
+  coveredYears(new Date()).map((year) => ({
+    params: { year: String(year) },
+    props: { year },
+  }))) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { year } = Astro.props;
+
+const rows = CANTONS.map((canton) => {
+  const region = canton.regions[0];
+  const { bridges } = planYear(region, year, defaultActiveIds(resolveHolidays(region, year)), 0);
+  const best = bridges.toSorted((a, b) => b.efficiency - a.efficiency || b.freeDays - a.freeDays)[0];
+  return { canton, count: bridges.length, best };
+});
+---
+
+<BaseLayout
+  title={`Brückentage ${String(year)}`}
+  description={`Die besten Brückentage ${String(year)} in allen 26 Kantonen der Schweiz, mit den Feiertagen jedes Kantons.`}
+>
+  <h1 class="text-3xl font-semibold sm:text-4xl">Brückentage {year} in der Schweiz</h1>
+  <p class="mt-3 max-w-prose text-muted">
+    Pro Kanton die beste Gelegenheit, also am meisten freie Tage pro Ferientag. Alle weiteren findest du auf der Seite
+    des Kantons.
+  </p>
+  <div class="mt-8">
+    <table class="w-full border-collapse text-left">
+      <thead class="text-sm text-muted">
+        <tr class="border-b border-ink">
+          <th scope="col" class="py-2 pr-6 font-normal">
+            Kanton
+          </th>
+          <th scope="col" class="py-2 pr-6 font-normal">
+            Beste Gelegenheit
+          </th>
+          <th scope="col" class="py-2 font-normal">
+            Ergibt
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map(({ canton, best }) => (
+          <tr class="border-b border-line align-baseline">
+            <th scope="row" class="py-2.5 pr-6 font-semibold">
+              <a href={`/brueckentage/${String(year)}/${canton.slug}/`} class="hover:text-vacation hover:underline">
+                {canton.name}
+              </a>
+            </th>
+            <td class="py-2.5 pr-6">
+              {best === undefined
+                ? "Keine"
+                : `${formatDays(best.vacationDays, "Ferientag", "Ferientage")} ab ${formatDate(best.vacationDates[0] ?? best.start, "medium")}`}
+            </td>
+            <td class="py-2.5 whitespace-nowrap tabular">
+              {best === undefined ? "" : `${formatDays(best.freeDays, "Tag", "Tage")} frei`}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</BaseLayout>

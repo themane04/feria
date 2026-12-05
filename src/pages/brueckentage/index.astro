@@ -1,0 +1,37 @@
+---
+import BaseLayout from "../../components/layout/BaseLayout.astro";
+import { coveredYears } from "../../config/site";
+import { CANTONS } from "../../domain/holidays/cantons";
+
+const years = coveredYears(new Date());
+---
+
+<BaseLayout
+  title="Brückentage in der Schweiz"
+  description="Brückentage für alle 26 Kantone: mit welchen Ferientagen du rund um die Feiertage am längsten frei hast."
+>
+  <h1 class="text-3xl font-semibold sm:text-4xl">Brückentage in der Schweiz</h1>
+  <p class="mt-3 max-w-prose text-muted">
+    Wähle Jahr und Kanton. Du siehst die Feiertage und mit welchen Ferientagen du rund um sie am längsten frei hast.
+  </p>
+  <div class="mt-10 grid gap-10 md:grid-cols-3">
+    {years.map((year) => (
+      <section aria-labelledby={`year-${String(year)}`}>
+        <h2 id={`year-${String(year)}`} class="border-b border-ink pb-2 text-xl font-semibold">
+          <a href={`/brueckentage/${String(year)}/`} class="hover:text-vacation">
+            {year}
+          </a>
+        </h2>
+        <ul class="mt-3 columns-2 gap-6">
+          {CANTONS.map((canton) => (
+            <li class="py-0.5">
+              <a href={`/brueckentage/${String(year)}/${canton.slug}/`} class="hover:text-vacation hover:underline">
+                {canton.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</BaseLayout>

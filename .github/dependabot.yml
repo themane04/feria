@@ -1,0 +1,22 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      astro:
+        patterns: ["astro", "@astrojs/*"]
+      lint:
+        patterns: ["eslint", "eslint-*", "@eslint/*", "@eslint-react/*", "typescript-eslint", "globals"]
+      test:
+        patterns:
+          ["vitest", "@vitest/*", "@testing-library/*", "jsdom", "@playwright/test", "playwright", "@axe-core/*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7

@@ -1,0 +1,51 @@
+---
+import { formatDate } from "../../domain/calendar/formatDate";
+import { isWeekend } from "../../domain/calendar/isWeekend";
+import type { ResolvedHoliday } from "../../domain/holidays/types";
+
+type Props = {
+  holidays: readonly ResolvedHoliday[];
+  caption: string;
+};
+
+const { holidays, caption } = Astro.props;
+
+const kindOf = (holiday: ResolvedHoliday): string => {
+  if (holiday.id === "bundesfeier") return "Bundesfeiertag";
+  const parts = [holiday.tier === "legal" ? "Gesetzlich" : "Kantonaler Ruhetag"];
+  if (holiday.note !== undefined) parts.push(holiday.note);
+  else if (holiday.halfDay) parts.push("Frei ab Mittag");
+  return parts.join(". ");
+};
+---
+
+<table class="w-full border-collapse text-left">
+  <caption class="mb-3 text-left text-xl font-semibold">{caption}</caption>
+  <thead class="text-sm text-muted">
+    <tr class="border-b border-ink">
+      <th scope="col" class="py-2 pr-6 font-normal">
+        Datum
+      </th>
+      <th scope="col" class="py-2 pr-6 font-normal">
+        Feiertag
+      </th>
+      <th scope="col" class="py-2 font-normal">
+        Art
+      </th>
+    </tr>
+  </thead>
+  <tbody>
+    {holidays.map((holiday) => (
+      <tr class="border-b border-line align-baseline">
+        <td class="py-2.5 pr-6 whitespace-nowrap tabular">
+          {formatDate(holiday.date, "medium")}
+          {isWeekend(holiday.date) && <span class="block text-sm text-muted">Wochenende</span>}
+        </td>
+        <th scope="row" class="py-2.5 pr-6 font-semibold">
+          {holiday.name}
+        </th>
+        <td class="py-2.5 text-muted">{kindOf(holiday)}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>

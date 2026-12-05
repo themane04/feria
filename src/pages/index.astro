@@ -1,0 +1,30 @@
+---
+import BaseLayout from "../components/layout/BaseLayout.astro";
+import { Planner } from "../components/planner/Planner";
+import { coveredYears, defaultYear } from "../config/site";
+import { CANTONS } from "../domain/holidays/cantons";
+
+const today = new Date();
+const years = coveredYears(today);
+const year = defaultYear(today);
+---
+
+<BaseLayout>
+  <h1 class="mb-6 max-w-2xl text-lg font-semibold text-muted">Brückentage und Ferien planen, für alle 26 Kantone</h1>
+  <Planner client:load years={years} fallbackYear={year} />
+
+  <section aria-labelledby="cantons-heading" class="mt-20 border-t border-ink pt-8">
+    <h2 id="cantons-heading" class="text-xl font-semibold">
+      Brückentage {year} nach Kanton
+    </h2>
+    <ul class="mt-4 grid grid-cols-2 gap-x-6 gap-y-1.5 sm:grid-cols-3 lg:grid-cols-4">
+      {CANTONS.map((canton) => (
+        <li>
+          <a href={`/brueckentage/${String(year)}/${canton.slug}/`} class="hover:text-vacation hover:underline">
+            {canton.name}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</BaseLayout>
