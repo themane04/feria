@@ -6,6 +6,13 @@ updates:
       interval: weekly
     cooldown:
       default-days: 7
+    ignore:
+      # typescript-eslint supports TypeScript <6.1; wait for its support of 7.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
+      # The types follow the Node version in .nvmrc (24), changed by hand with Node itself.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     groups:
       astro:
         patterns: ["astro", "@astrojs/*"]
