@@ -1,3 +1,6 @@
+# The planner was called Ferienplaner until Dec 2026: the old address moves to the new one, path and query kept.
+https://ferienplaner.vekon.studio/*  https://feria.vekon.studio/:splat  301!
+
 # Not-found pages in the visitor's language. Only used when no file matches the path.
 /fr/*  /fr/404/  404
 /it/*  /it/404/  404
