@@ -1,0 +1,26 @@
+name: Monthly rebuild
+
+# The years the site offers and the year the planner opens with are decided at build time. Netlify only builds on
+# push, so this rebuilds the live site every month (and on demand) to keep the years current.
+on:
+  schedule:
+    - cron: "17 3 1 * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  rebuild:
+    name: Trigger Netlify build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Call the build hook
+        env:
+          NETLIFY_BUILD_HOOK: ${{ secrets.NETLIFY_BUILD_HOOK }}
+        run: |
+          if [ -z "$NETLIFY_BUILD_HOOK" ]; then
+            echo "::error::Secret NETLIFY_BUILD_HOOK is missing (Netlify: Site configuration > Build hooks)."
+            exit 1
+          fi
+          curl --fail --silent --show-error --request POST --data '{}' "$NETLIFY_BUILD_HOOK"

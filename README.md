@@ -1,5 +1,7 @@
 # Ferienplaner Schweiz
 
+**[ferienplaner.vekon.studio](https://ferienplaner.vekon.studio)**
+
 Plan your vacation days around Swiss public holidays, for all 26 cantons. Enter your canton and how many vacation days you have, and the planner shows which days to take off to get the longest breaks for the fewest days.
 
 The site is in German, the language of most of its users.
@@ -54,3 +56,7 @@ src/
   pages/       planner, bridge-day pages, methodology, legal pages
 e2e/           Playwright tests
 ```
+
+## License
+
+[MIT](LICENSE). The holiday data is compiled from public federal and cantonal sources (listed on the methodology page).
