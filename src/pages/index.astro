@@ -7,18 +7,66 @@ import { coveredYears, defaultYear } from "../config/site";
 const today = new Date();
 const years = coveredYears(today);
 const year = defaultYear(today);
+
+const QUESTIONS = [
+  {
+    question: "Wie findet der Planer die Tage?",
+    answer:
+      "Er sucht die Tage, mit denen du am längsten am Stück frei hast. Liegt ein Feiertag auf einem Donnerstag, reicht oft ein Ferientag am Freitag für vier freie Tage. Mit mehr Ferientagen verbindet er Feiertage und Wochenenden zu längeren Ferien.",
+  },
+  {
+    question: "Warum schlägt er keine einzelnen freien Freitage vor?",
+    answer:
+      "Ein Wochenende hast du sowieso frei. Ein einzelner Freitag bringt dir deshalb nur einen Tag. Der Planer bevorzugt Ferien rund um die Feiertage, weil du dort mit wenigen Ferientagen viele Tage frei hast.",
+  },
+  {
+    question: "Gelten alle Feiertage auch bei meinem Arbeitgeber?",
+    answer:
+      "Gesetzliche Feiertage ja. Kantonale Ruhetage wie der Ostermontag in manchen Kantonen gibt nicht jeder Arbeitgeber frei. Entferne in der Liste den Haken bei Tagen, an denen du arbeitest.",
+  },
+  {
+    question: "Wie trage ich die Ferien ein?",
+    answer:
+      "Die gelben Tage gibst du als Ferien ein. Mit «Zum Kalender hinzufügen» lädst du eine Datei, die dein Kalender (Outlook, Google, Apple) öffnen kann. Der Link oben im Browser speichert deine Einstellungen, du kannst ihn teilen.",
+  },
+];
 ---
 
 <BaseLayout>
-  <h1 class="mb-5 font-display text-lg font-semibold text-muted sm:mb-8 sm:text-xl">
-    Ferienplaner Schweiz: Brückentage und Ferien für alle 26 Kantone
+  <h1 class="max-w-3xl font-display text-5xl leading-[1.02] font-bold text-balance sm:text-7xl">
+    Mehr frei mit weniger Ferientagen
   </h1>
+  <p class="mt-4 mb-10 max-w-2xl text-lg text-muted sm:text-xl">
+    Wähle deinen Kanton und wie viele Ferientage du hast. Der Planer zeigt dir, an welchen Tagen du Ferien nehmen
+    solltest, damit du rund um die Feiertage am längsten frei hast.
+  </p>
+
   <Planner client:load years={years} fallbackYear={year} />
 
-  <section aria-labelledby="cantons-heading" class="mt-24 sm:mt-32">
-    <h2 id="cantons-heading" data-reveal class="mb-8 font-display text-4xl leading-none font-bold sm:text-6xl">
-      Brückentage {year} in deinem Kanton
+  <section aria-labelledby="faq-heading" class="mt-16">
+    <h2 id="faq-heading" class="mb-6 font-display text-3xl font-bold sm:text-4xl">
+      Fragen und Antworten
     </h2>
+    <div class="divide-y divide-line rounded-2xl bg-sheet px-4 ring-1 ring-line sm:px-6">
+      {QUESTIONS.map(({ question, answer }) => (
+        <details class="group py-4">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold [&::-webkit-details-marker]:hidden">
+            {question}
+            <span aria-hidden="true" class="text-2xl leading-none text-muted transition-transform group-open:rotate-45">
+              +
+            </span>
+          </summary>
+          <p class="mt-2 max-w-prose text-muted">{answer}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <section aria-labelledby="cantons-heading" class="mt-16">
+    <h2 id="cantons-heading" class="font-display text-3xl font-bold sm:text-4xl">
+      Brückentage {year} nach Kanton
+    </h2>
+    <p class="mt-1 mb-6 text-muted">Die Feiertage und die besten Brückentage für jeden Kanton.</p>
     <CantonBadges year={year} />
   </section>
 </BaseLayout>

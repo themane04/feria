@@ -1,2 +1,7 @@
 // The only place that imports from lucide-react, so the icon set stays small and consistent.
-export { CalendarArrowDown as IconCalendarDownload, ChevronDown as IconChevron } from "lucide-react";
+export {
+  CalendarPlus as IconCalendarAdd,
+  ChevronDown as IconChevron,
+  Minus as IconMinus,
+  Plus as IconPlus,
+} from "lucide-react";

@@ -31,7 +31,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="theme-color" content="#eef0f2" />
+    <meta name="theme-color" content="#f4f5f7" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="de_CH" />
     <meta property="og:site_name" content={SITE_NAME} />
@@ -49,12 +49,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       Zum Inhalt springen
     </a>
     <SiteHeader />
-    <main id="main" class="mx-auto w-full max-w-6xl flex-1 px-5 pt-8 sm:px-8 sm:pt-12">
+    <main id="main" class="mx-auto w-full max-w-5xl flex-1 px-5 pt-8 pb-20 sm:px-8 sm:pt-12">
       <slot />
     </main>
     <SiteFooter />
-    <script>
-      import "../../scripts/motion";
-    </script>
   </body>
 </html>

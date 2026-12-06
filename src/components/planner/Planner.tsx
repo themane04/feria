@@ -4,7 +4,6 @@ import { MAX_VACATION_DAYS } from "../../config/site";
 import type { HolidayId } from "../../domain/holidays/types";
 import { createIcs } from "../../domain/ics/createIcs";
 import { planYear } from "../../domain/planner/planYear";
-import { blockToRow } from "../../lib/blockToRow";
 import { downloadFile } from "../../lib/downloadFile";
 import { formatDays } from "../../lib/formatDays";
 import {
@@ -15,12 +14,12 @@ import {
   type PlannerState,
 } from "../../lib/plannerState";
 import { replaceSearch, useSearch } from "../../lib/useSearch";
-import { DepartureBoard } from "../board/DepartureBoard";
 import { YearCalendar } from "../calendar/YearCalendar";
+import { IconCalendarAdd } from "../icons";
 
-import { Billett } from "./Billett";
-import { SentenceForm } from "./SentenceForm";
-import { StopLine } from "./StopLine";
+import { BreakList } from "./BreakList";
+import { HolidayChecklist } from "./HolidayChecklist";
+import { PlannerForm } from "./PlannerForm";
 
 type Props = {
   years: readonly number[];
@@ -67,11 +66,9 @@ export const Planner = ({ years, fallbackYear }: Props): ReactElement => {
     replaceSearch(serializePlannerState({ ...state, ...changes }, fallbackYear));
   };
 
-  const place = `Kanton ${state.canton.name}`;
-
   return (
     <div>
-      <SentenceForm
+      <PlannerForm
         canton={state.canton}
         region={state.region}
         year={state.year}
@@ -92,77 +89,64 @@ export const Planner = ({ years, fallbackYear }: Props): ReactElement => {
         }}
       />
 
-      <div className="mt-12 sm:mt-16" aria-live="polite">
-        <DepartureBoard
-          label={`Dein Ferienfahrplan ${String(state.year)}`}
-          rows={plan.blocks.map(blockToRow)}
-          nameHeading="Ferien"
-          emptyText="Trage oben ein, wie viele Ferientage du hast."
-          {...(plan.blocks.length > 0 && {
-            summary: {
-              label: `Mit ${formatDays(plan.vacationDaysUsed, "Ferientag", "Ferientagen")}`,
-              freeDays: plan.freeDays,
-            },
-          })}
-        />
-      </div>
-
-      <div className="mt-8 grid items-start gap-8 lg:grid-cols-[1fr_minmax(0,32rem)] lg:gap-14">
-        <div className="max-w-prose text-muted lg:pt-4">
-          <p>
-            Gib die gelben Tage als Ferien ein. Ein Wochenende hast du sowieso frei, darum zählt der Planer nur, was
-            darüber hinausgeht: So bekommst du richtige Ferien rund um die Feiertage statt vieler langer Wochenenden.{" "}
-            <a href="/methodik/" className="text-ink underline underline-offset-4 hover:bg-abfahrt">
-              So rechnen wir
-            </a>
-          </p>
-          {leftover > 0 && plan.vacationDaysUsed > 0 && (
-            <p className="mt-3">
-              {formatDays(leftover, "Ferientag bleibt", "Ferientage bleiben")} übrig, zum Beispiel für die Sommerferien.
+      <section aria-labelledby="result-heading" className="mt-12">
+        <div aria-live="polite" className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
+          <div>
+            <h2 id="result-heading" className="font-display text-4xl leading-tight font-bold sm:text-5xl">
+              {plan.blocks.length === 0
+                ? "Noch keine Ferien geplant"
+                : `${formatDays(plan.freeDays, "Tag", "Tage")} frei`}
+            </h2>
+            <p className="mt-1 text-lg text-muted">
+              {plan.blocks.length === 0
+                ? "Gib oben an, wie viele Ferientage du hast."
+                : `mit ${formatDays(plan.vacationDaysUsed, "Ferientag", "Ferientagen")}, verteilt auf ${formatDays(plan.blocks.length, "Ferienblock", "Ferienblöcke")} im Jahr ${String(state.year)}.`}
+              {leftover > 0 &&
+                plan.vacationDaysUsed > 0 &&
+                ` ${formatDays(leftover, "Ferientag bleibt", "Ferientage bleiben")} übrig.`}
             </p>
+          </div>
+          {plan.blocks.length > 0 && (
+            <button
+              type="button"
+              className="inline-flex h-12 items-center gap-2 rounded-lg bg-ink px-5 font-semibold text-sheet transition-colors hover:bg-ink/85"
+              onClick={() => {
+                downloadFile(
+                  createIcs(plan.blocks, new Date()),
+                  `ferien-${state.canton.slug}-${String(state.year)}.ics`,
+                  "text/calendar;charset=utf-8",
+                );
+              }}
+            >
+              <IconCalendarAdd aria-hidden="true" className="size-5" />
+              Zum Kalender hinzufügen
+            </button>
           )}
         </div>
-        {plan.blocks.length > 0 && (
-          <Billett
-            from={place}
-            year={state.year}
-            vacationDays={plan.vacationDaysUsed}
-            freeDays={plan.freeDays}
-            trips={plan.blocks.length}
-            onLoad={() => {
-              downloadFile(
-                createIcs(plan.blocks, new Date()),
-                `ferien-${state.canton.slug}-${String(state.year)}.ics`,
-                "text/calendar;charset=utf-8",
-              );
-            }}
-          />
-        )}
-      </div>
-
-      <section aria-labelledby="calendar-heading" className="mt-24 sm:mt-32">
-        <h2 id="calendar-heading" className="mb-8 font-display text-4xl leading-none font-bold sm:text-6xl">
-          Dein Jahr auf einen Blick
-        </h2>
-        <YearCalendar year={state.year} place={place} days={days} blocks={plan.blocks} />
+        <div className="mt-6">
+          <BreakList blocks={plan.blocks} days={days} emptyText="Mit 0 Ferientagen gibt es nichts zu planen." />
+        </div>
       </section>
 
-      <section
-        aria-labelledby="stops-heading"
-        className="mt-24 grid gap-10 sm:mt-32 lg:grid-cols-[minmax(0,26rem)_1fr] lg:gap-20"
-      >
-        <div className="lg:sticky lg:top-10 lg:self-start">
-          <h2 id="stops-heading" className="font-display text-4xl leading-none font-bold sm:text-6xl">
-            Wo hält dein Jahr?
-          </h2>
-          <p className="mt-5 max-w-prose text-muted">
-            Jeder Feiertag ist ein Halt. Vorausgewählt ist, was im {place} gilt. Arbeitest du an einem Tag, tippe auf
-            den Halt: Der Planer rechnet sofort neu.
-          </p>
-        </div>
+      <section aria-labelledby="calendar-heading" className="mt-16">
+        <h2 id="calendar-heading" className="font-display text-3xl font-bold sm:text-4xl">
+          Dein Jahr {state.year}
+        </h2>
+        <p className="mt-1 mb-6 text-muted">Alle Ferientage und Feiertage auf einen Blick.</p>
+        <YearCalendar year={state.year} days={days} blocks={plan.blocks} />
+      </section>
+
+      <section aria-labelledby="holidays-heading" className="mt-16">
+        <h2 id="holidays-heading" className="font-display text-3xl font-bold sm:text-4xl">
+          Feiertage im Kanton {state.canton.name}
+        </h2>
+        <p className="mt-1 mb-6 max-w-prose text-muted">
+          Hast du an einem dieser Tage nicht frei? Entferne den Haken, dann zählt er als Arbeitstag und der Plan passt
+          sich an.
+        </p>
         <fieldset>
           <legend className="sr-only">Welche Feiertage hast du frei?</legend>
-          <StopLine
+          <HolidayChecklist
             holidays={holidays}
             active={active}
             onToggle={(id, isActive) => {

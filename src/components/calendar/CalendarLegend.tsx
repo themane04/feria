@@ -13,8 +13,8 @@ export const CalendarLegend = ({ showVacation }: Props): ReactElement => {
   const entries = [
     ...(showVacation
       ? [
-          { swatch: "bg-abfahrt", label: "Ferien eingeben" },
-          { swatch: "bg-abfahrt-soft", label: "Frei am Stück" },
+          { swatch: "bg-vacation", label: "Ferientag" },
+          { swatch: "bg-vacation-soft", label: "Frei am Stück" },
         ]
       : []),
     { swatch: "bg-holiday-soft ring-1 ring-holiday/50 ring-inset", label: "Feiertag" },

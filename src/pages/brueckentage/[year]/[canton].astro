@@ -1,17 +1,15 @@
 ---
 import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
 
-import { DepartureBoard } from "../../../components/board/DepartureBoard";
 import { YearCalendar } from "../../../components/calendar/YearCalendar";
 import HolidayTable from "../../../components/holidays/HolidayTable.astro";
 import BaseLayout from "../../../components/layout/BaseLayout.astro";
-import TicketLink from "../../../components/layout/TicketLink.astro";
+import { BreakList } from "../../../components/planner/BreakList";
 import { coveredYears } from "../../../config/site";
 import { CANTONS } from "../../../domain/holidays/cantons";
 import { resolveHolidays } from "../../../domain/holidays/resolveHolidays";
 import { defaultActiveIds } from "../../../domain/planner/defaultActiveIds";
 import { planYear } from "../../../domain/planner/planYear";
-import { blockToRow } from "../../../lib/blockToRow";
 
 const years = coveredYears(new Date());
 
@@ -26,18 +24,18 @@ const { year, canton } = Astro.props;
 const region = canton.regions[0];
 const { holidays, days, bridges } = planYear(region, year, defaultActiveIds(resolveHolidays(region, year)), 0);
 const plannerUrl = `/?kanton=${canton.slug}&jahr=${String(year)}`;
-const place = `Kanton ${canton.name}`;
+const nameWithLocal = canton.localName === undefined ? canton.name : `${canton.name} (${canton.localName})`;
 ---
 
 <BaseLayout
   title={`Brückentage ${String(year)} im Kanton ${canton.name}`}
   description={`Feiertage und die besten Brückentage ${String(year)} im Kanton ${canton.name}: welche Ferientage du eingeben musst, um am längsten frei zu haben.`}
 >
-  <nav aria-label="Brotkrumen" class="mb-5 font-display text-lg text-muted">
+  <nav aria-label="Brotkrumen" class="mb-4 text-sm text-muted">
     <a href="/brueckentage/" class="hover:text-ink hover:underline">
       Brückentage
     </a>
-    <span aria-hidden="true" class="mx-2">
+    <span aria-hidden="true" class="mx-1.5">
       /
     </span>
     <a href={`/brueckentage/${String(year)}/`} class="hover:text-ink hover:underline">
@@ -45,79 +43,73 @@ const place = `Kanton ${canton.name}`;
     </a>
   </nav>
 
-  <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-6">
-    <h1 class="font-display text-6xl leading-[0.88] font-bold text-balance sm:text-8xl">
-      {canton.name}
-      <span class="block font-light text-muted">Brückentage {year}</span>
-    </h1>
-    <ul aria-label="Jahr wählen" class="flex gap-2 font-display text-xl font-bold">
-      {years.map((each) => (
-        <li>
-          <a
-            href={`/brueckentage/${String(each)}/${canton.slug}/`}
-            aria-current={each === year ? "page" : undefined}
-            class="block rounded-md bg-sheet px-3 py-1.5 ring-1 ring-line transition-colors hover:ring-ink aria-[current=page]:bg-board aria-[current=page]:text-abfahrt aria-[current=page]:ring-board"
-          >
-            {each}
-          </a>
-        </li>
-      ))}
-    </ul>
-  </div>
-
-  {canton.localName !== undefined && (
-    <p class="mt-4 font-display text-xl text-muted" lang="fr">
-      {canton.localName}
-    </p>
-  )}
+  <h1 class="font-display text-5xl leading-[1.02] font-bold text-balance sm:text-6xl">
+    Brückentage {year} im Kanton {nameWithLocal}
+  </h1>
+  <ul aria-label="Jahr wählen" class="mt-5 flex gap-2">
+    {years.map((each) => (
+      <li>
+        <a
+          href={`/brueckentage/${String(each)}/${canton.slug}/`}
+          aria-current={each === year ? "page" : undefined}
+          class="block rounded-lg bg-sheet px-3.5 py-1.5 font-semibold ring-1 ring-line transition-colors hover:ring-ink aria-[current=page]:bg-ink aria-[current=page]:text-sheet aria-[current=page]:ring-ink"
+        >
+          {each}
+        </a>
+      </li>
+    ))}
+  </ul>
   <p class="mt-6 max-w-prose text-lg text-muted">
-    Die kurzen Gelegenheiten rund um die Feiertage, mit höchstens vier Ferientagen. Deinen ganzen Fahrplan mit allen
-    Ferientagen rechnet der{" "}
-    <a href={plannerUrl} class="text-ink underline underline-offset-4 hover:bg-abfahrt">
+    Die besten Gelegenheiten rund um die Feiertage, mit höchstens vier Ferientagen. Für einen Plan mit all deinen
+    Ferientagen nimm den{" "}
+    <a href={plannerUrl} class="text-ink underline underline-offset-4 hover:bg-vacation">
       Planer
     </a>
     .
   </p>
   {canton.regions.length > 1 && (
-    <p class="mt-4 max-w-prose rounded-lg bg-sheet px-4 py-3 ring-1 ring-line">
+    <p class="mt-4 max-w-prose rounded-lg bg-vacation-soft px-4 py-3">
       Die Feiertage unterscheiden sich innerhalb des Kantons. Diese Seite zeigt: {region.name}. Andere Gebiete wählst du
       im{" "}
-      <a href={plannerUrl} class="underline underline-offset-4 hover:bg-abfahrt">
+      <a href={plannerUrl} class="underline underline-offset-4">
         Planer
       </a>
       .
     </p>
   )}
 
-  <div class="mt-12">
-    <DepartureBoard
-      client:visible
-      label={`Brückentage ${String(year)} im Kanton ${canton.name}`}
-      rows={bridges.map(blockToRow)}
-      nameHeading="Anlass"
+  <section aria-labelledby="bridges-heading" class="mt-12">
+    <h2 id="bridges-heading" class="mb-6 font-display text-3xl font-bold sm:text-4xl">
+      Die besten Brückentage
+    </h2>
+    <BreakList
+      blocks={bridges}
+      days={days}
       emptyText={`${String(year)} fällt kein Feiertag so, dass sich ein Brückentag lohnt.`}
     />
-  </div>
+  </section>
 
-  <section aria-labelledby="calendar-heading" class="mt-24 sm:mt-32">
-    <h2 id="calendar-heading" data-reveal class="mb-8 font-display text-4xl leading-none font-bold sm:text-6xl">
+  <section aria-labelledby="calendar-heading" class="mt-16">
+    <h2 id="calendar-heading" class="mb-6 font-display text-3xl font-bold sm:text-4xl">
       Das Jahr {year}
     </h2>
-    <YearCalendar year={year} place={place} days={days} blocks={bridges} />
+    <YearCalendar year={year} days={days} blocks={bridges} />
   </section>
 
-  <section aria-labelledby="holidays-heading" class="mt-24 sm:mt-32">
-    <h2 id="holidays-heading" data-reveal class="mb-8 font-display text-4xl leading-none font-bold sm:text-6xl">
-      Alle Feiertage
+  <section aria-labelledby="holidays-heading" class="mt-16">
+    <h2 id="holidays-heading" class="mb-6 font-display text-3xl font-bold sm:text-4xl">
+      Alle Feiertage {year}
     </h2>
-    <HolidayTable holidays={holidays} caption={`Feiertage ${String(year)}`} place={place} />
+    <HolidayTable holidays={holidays} caption={`Feiertage ${String(year)} im Kanton ${canton.name}`} />
   </section>
 
-  <div class="mt-16">
-    <TicketLink
+  <div class="mt-12 rounded-2xl bg-ink p-6 text-sheet sm:flex sm:items-center sm:justify-between sm:gap-8 sm:p-8">
+    <p class="font-display text-2xl font-bold sm:text-3xl">Wie viele Ferientage hast du?</p>
+    <a
       href={plannerUrl}
-      title={`${place} nach Ferien`}
-      text="Trag deine Ferientage ein und sieh, wann du am längsten frei hast."
-    />
+      class="mt-4 inline-block rounded-lg bg-vacation px-5 py-3 font-semibold text-ink transition-colors hover:bg-sheet sm:mt-0"
+    >
+      Ferien planen
+    </a>
   </div>
 </BaseLayout>

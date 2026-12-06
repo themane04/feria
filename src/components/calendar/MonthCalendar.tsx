@@ -37,8 +37,8 @@ type DayLook = { className: string; label?: string | undefined };
 const lookOf = (day: PlannerDay, isVacation: boolean, isInBlock: boolean): DayLook => {
   if (isVacation) {
     return day.kind === "halfHoliday"
-      ? { className: "bg-abfahrt font-bold text-ink", label: `Halber Ferientag, ${day.holidayName ?? ""}` }
-      : { className: "bg-abfahrt font-bold text-ink", label: "Ferientag" };
+      ? { className: "bg-vacation font-bold text-ink", label: `Halber Ferientag, ${day.holidayName ?? ""}` }
+      : { className: "bg-vacation font-bold text-ink", label: "Ferientag" };
   }
   if (day.kind === "holiday") {
     return { className: "bg-holiday-soft text-holiday font-semibold", label: day.holidayName };
@@ -49,7 +49,7 @@ const lookOf = (day: PlannerDay, isVacation: boolean, isInBlock: boolean): DayLo
       label: `Halber Feiertag, ${day.holidayName ?? ""}`,
     };
   }
-  if (isInBlock) return { className: "bg-abfahrt-soft", label: day.holidayName };
+  if (isInBlock) return { className: "bg-vacation-soft", label: day.holidayName };
   return { className: day.kind === "weekend" ? "bg-weekend text-muted" : "", label: day.holidayName };
 };
 

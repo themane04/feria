@@ -1,9 +1,6 @@
 import type { Block } from "../domain/planner/types";
 
-/** Longest name that fits the board's name column. */
-export const TRIP_NAME_LENGTH = 18;
-
-/** What people call the break a holiday creates, as short as the board needs it. */
+/** What people call the break a holiday creates. */
 const TRIP_BY_HOLIDAY: Readonly<Record<string, string>> = {
   Neujahr: "Neujahr",
   Berchtoldstag: "Neujahr",
@@ -33,7 +30,7 @@ const TRIP_BY_HOLIDAY: Readonly<Record<string, string>> = {
 };
 
 /**
- * Names a break for the board without holidays in it by its season.
+ * Names a break without holidays in it by its season.
  * @param block - The break.
  * @returns E.g. "Sommerferien".
  */
@@ -46,16 +43,13 @@ const seasonOf = (block: Block): string => {
 };
 
 /**
- * Names a break the way people talk about it: "Ostern", "1. Mai + Auffahrt", "Auffahrt+Pfingsten" when it fits,
- * else the first one.
+ * Names a break the way people talk about it: "Ostern", "Auffahrt und Pfingsten".
  * @param block - The break.
- * @returns A name of at most `TRIP_NAME_LENGTH` characters.
+ * @returns The name.
  */
 export const tripName = (block: Block): string => {
   const names = [...new Set(block.holidayNames.map((name) => TRIP_BY_HOLIDAY[name] ?? name))];
   if (names.length === 0) return seasonOf(block);
-  const spaced = names.join(" + ");
-  if (spaced.length <= TRIP_NAME_LENGTH) return spaced;
-  const tight = names.join("+");
-  return tight.length <= TRIP_NAME_LENGTH ? tight : (names[0] ?? tight).slice(0, TRIP_NAME_LENGTH);
+  const last = names.pop();
+  return names.length === 0 ? (last ?? "") : `${names.join(", ")} und ${last ?? ""}`;
 };
