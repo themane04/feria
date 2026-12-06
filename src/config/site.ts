@@ -1,9 +1,8 @@
-/** Name of the site, used in titles and the header. */
+/** Name of the site, used in titles. The same in every language, like a brand. */
 export const SITE_NAME = "Ferienplaner Schweiz";
 
-/** One-sentence description for search engines and link previews. */
-export const SITE_DESCRIPTION =
-  "Brückentage und Ferien für alle 26 Kantone planen: welche Tage du eingeben musst, um mit möglichst wenig Ferientagen möglichst lange frei zu haben.";
+/** Contact address for the imprint and error reports. */
+export const CONTACT_EMAIL = "info@vekon.studio";
 
 /** Vacation budget shown before the user enters their own. */
 export const DEFAULT_VACATION_DAYS = 20;

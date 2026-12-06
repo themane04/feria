@@ -70,6 +70,11 @@ export default defineConfig(
     },
   },
   {
+    // Dictionaries: the Messages type documents every text function once.
+    files: ["src/i18n/messages/**"],
+    rules: { "jsdoc/require-jsdoc": "off" },
+  },
+  {
     files: ["**/*.tsx"],
     ...eslintReact.configs["strict-type-checked"],
   },

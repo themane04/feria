@@ -82,14 +82,8 @@ describe("canton data", () => {
     }
   });
 
-  it("gives every region of a split canton a short name for the form", () => {
-    for (const each of CANTONS.filter((canton) => canton.regions.length > 1)) {
-      for (const region of each.regions) expect(region.shortName, `${each.code}/${region.id}`).toBeDefined();
-    }
-  });
-
   it("finds cantons by code or slug", () => {
-    expect(findCanton("be")?.name).toBe("Bern");
+    expect(findCanton("be")?.code).toBe("BE");
     expect(findCanton("st-gallen")?.code).toBe("SG");
     expect(findCanton("xx")).toBeUndefined();
   });

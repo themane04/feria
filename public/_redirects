@@ -1,0 +1,4 @@
+# Not-found pages in the visitor's language. Only used when no file matches the path.
+/fr/*  /fr/404/  404
+/it/*  /it/404/  404
+/rm/*  /rm/404/  404

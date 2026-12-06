@@ -1,22 +1,21 @@
 ---
-import { formatDate } from "../../domain/calendar/formatDate";
 import { isWeekend } from "../../domain/calendar/isWeekend";
 import type { ResolvedHoliday } from "../../domain/holidays/types";
+import { formatDate } from "../../i18n/formatDate";
+import { getMessages } from "../../i18n/getMessages";
+import { getPageTexts } from "../../i18n/getPageTexts";
+import type { Locale } from "../../i18n/locales";
+import { describeHoliday } from "../../lib/describeHoliday";
 
 type Props = {
+  locale: Locale;
   holidays: readonly ResolvedHoliday[];
   caption: string;
 };
 
-const { holidays, caption } = Astro.props;
-
-const kindOf = (holiday: ResolvedHoliday): string => {
-  if (holiday.id === "bundesfeier") return "Bundesfeiertag";
-  const parts = [holiday.tier === "legal" ? "Gesetzlich" : "Kantonaler Ruhetag"];
-  if (holiday.note !== undefined) parts.push(holiday.note);
-  else if (holiday.halfDay) parts.push("Frei ab Mittag");
-  return parts.join(". ");
-};
+const { locale, holidays, caption } = Astro.props;
+const messages = getMessages(locale);
+const { bridges } = getPageTexts(locale);
 ---
 
 <div class="rounded-2xl bg-sheet px-4 ring-1 ring-line sm:px-6">
@@ -25,13 +24,13 @@ const kindOf = (holiday: ResolvedHoliday): string => {
     <thead class="text-sm text-muted">
       <tr class="border-b border-line">
         <th scope="col" class="py-3 pr-4 font-normal">
-          Datum
+          {bridges.tableDate}
         </th>
         <th scope="col" class="py-3 pr-4 font-normal">
-          Feiertag
+          {bridges.tableHoliday}
         </th>
         <th scope="col" class="py-3 font-normal">
-          Art
+          {bridges.tableKind}
         </th>
       </tr>
     </thead>
@@ -39,13 +38,13 @@ const kindOf = (holiday: ResolvedHoliday): string => {
       {holidays.map((holiday) => (
         <tr class="border-b border-line align-baseline last:border-b-0">
           <td class="py-3 pr-4 whitespace-nowrap tabular">
-            {formatDate(holiday.date, "medium")}
-            {isWeekend(holiday.date) && <span class="block text-sm text-muted">Wochenende</span>}
+            {formatDate(messages, holiday.date, "medium")}
+            {isWeekend(holiday.date) && <span class="block text-sm text-muted">{messages.holidayInfo.weekend}</span>}
           </td>
           <th scope="row" class="py-3 pr-4 font-semibold">
-            {holiday.name}
+            {messages.holidays[holiday.id]}
           </th>
-          <td class="py-3 text-sm text-muted">{kindOf(holiday)}</td>
+          <td class="py-3 text-sm text-muted">{describeHoliday(messages, holiday, "table")}</td>
         </tr>
       ))}
     </tbody>

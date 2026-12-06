@@ -4,13 +4,14 @@
 
 Plan your vacation days around Swiss public holidays, for all 26 cantons. Enter your canton and how many vacation days you have, and the planner shows which days to take off to get the longest breaks for the fewest days.
 
-The site is in German, the language of most of its users.
+The site is available in all four national languages: German, French, Italian and Romansh.
 
 ## What it does
 
 - **Planner:** pick canton, vacation days and year. The planner shows each break as a card with its days (yellow: take off, red: holiday, grey: weekend) and which days to book ("Nimm frei: Mo 22.3. bis Do 25.3."), a year calendar, a holiday checklist and a calendar file (.ics) to import.
 - **Bridge days:** a static page per canton and year with the holidays and the short opportunities around them (at most four vacation days each), plus a yearly ranking of the cantons.
 - **Shareable:** every setting lives in the URL, so a plan can be bookmarked or sent as a link.
+- **Four languages:** German at the root, French, Italian and Romansh under `/fr/`, `/it/` and `/rm/`. On the first page of a visit the site opens the language the visitor picked before or the first supported language of the browser. Shared links keep their language and crawlers are never redirected.
 - **Private:** everything is calculated in the browser. No cookies, no tracking, no third-party requests.
 
 ## Holiday data
@@ -43,6 +44,12 @@ npm run build      # type check and static build to dist/
 
 To run the end-to-end tests with an installed Chrome instead of Playwright's browser, set `PLAYWRIGHT_CHROMIUM_PATH`.
 
+## Translations
+
+Every text lives in [`src/i18n/messages/`](src/i18n/messages/), one file per language. German is the source; the `Messages` and `PageTexts` types make a missing translation a type error. Dates are formatted with each language's own tables instead of `Intl`, because browsers lack Romansh data and server and browser must render the same text.
+
+The Romansh translation (Rumantsch Grischun) was written without a native speaker. Corrections are very welcome.
+
 ## Stack
 
 Astro 7 with one React 19 island (React Compiler) for the planner, Tailwind CSS 4, TypeScript in strictest mode.
@@ -50,10 +57,12 @@ Static output with a hashed Content Security Policy. Fonts (Source Sans 3, Sofia
 
 ```
 src/
-  domain/      pure logic without UI: calendar math, holiday data, planner, iCalendar export
+  domain/      pure logic without UI and without language: calendar math, holiday data, planner, iCalendar export
+  i18n/        languages, dictionaries (one file per language), date formats, language redirect
   components/  calendar, planner and layout components
   lib/         UI helpers: URL state, formatting, downloads
-  pages/       planner, bridge-day pages, methodology, legal pages
+  views/       the pages, shared by all languages
+  pages/       routes: German at the root, the other languages under [lang]/
 e2e/           Playwright tests
 ```
 

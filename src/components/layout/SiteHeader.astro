@@ -1,28 +1,41 @@
 ---
+import { getPageTexts } from "../../i18n/getPageTexts";
+import { LANGUAGE_NAMES, LOCALE_TAGS, LOCALES, type Locale } from "../../i18n/locales";
+import { localizePath } from "../../i18n/localizePath";
+
+type Props = {
+  locale: Locale;
+  /** Current path without language prefix. */
+  path: string;
+};
+
+const { locale, path } = Astro.props;
+const { layout } = getPageTexts(locale);
+
 const LINKS = [
-  { href: "/", label: "Planer" },
-  { href: "/brueckentage/", label: "Brückentage" },
-  { href: "/methodik/", label: "So rechnen wir" },
+  { path: "/", label: layout.nav.planner },
+  { path: "/brueckentage/", label: layout.nav.bridges },
+  { path: "/methodik/", label: layout.nav.method },
 ];
 
-const path = Astro.url.pathname;
 const isCurrent = (href: string): boolean => (href === "/" ? path === "/" : path.startsWith(href));
 ---
 
 <header class="border-b border-line bg-sheet">
-  <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-8 gap-y-2 px-5 py-4 sm:px-8">
-    <a href="/" class="flex items-center gap-2.5 font-display text-xl font-bold">
+  <!-- On small screens the language switch sits next to the logo and the navigation wraps below. -->
+  <div class="mx-auto flex max-w-5xl flex-wrap items-center gap-x-6 gap-y-2 px-5 py-4 sm:px-8">
+    <a href={localizePath(locale, "/")} class="mr-auto flex items-center gap-2.5 font-display text-xl font-bold">
       <img src="/favicon.svg" alt="" width="28" height="28" />
       Ferienplaner
     </a>
-    <nav aria-label="Hauptnavigation">
-      <ul class="flex gap-1 font-semibold">
+    <nav aria-label={layout.mainNav} class="order-last -mx-2.5 w-full sm:order-none sm:mx-0 sm:w-auto">
+      <ul class="flex flex-wrap gap-1 font-semibold">
         {LINKS.map((link) => (
           <li>
             <a
-              href={link.href}
-              aria-current={isCurrent(link.href) ? "page" : undefined}
-              class="rounded-md px-2.5 py-1.5 text-muted transition-colors hover:bg-paper hover:text-ink aria-[current=page]:text-ink aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
+              href={localizePath(locale, link.path)}
+              aria-current={isCurrent(link.path) ? "page" : undefined}
+              class="block rounded-md px-2.5 py-1.5 text-muted transition-colors hover:bg-paper hover:text-ink aria-[current=page]:text-ink aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-8"
             >
               {link.label}
             </a>
@@ -30,5 +43,40 @@ const isCurrent = (href: string): boolean => (href === "/" ? path === "/" : path
         ))}
       </ul>
     </nav>
+    <nav aria-label={layout.languageNav}>
+      <ul class="flex rounded-lg bg-weekend p-0.5 text-sm font-semibold">
+        {LOCALES.map((each) => (
+          <li>
+            <a
+              href={localizePath(each, path)}
+              hreflang={LOCALE_TAGS[each]}
+              lang={LOCALE_TAGS[each]}
+              aria-current={each === locale ? "true" : undefined}
+              data-language={each}
+              class="block rounded-md px-2 py-1 text-muted uppercase transition-colors hover:text-ink aria-[current=true]:bg-sheet aria-[current=true]:text-ink aria-[current=true]:shadow-sm"
+            >
+              <span aria-hidden="true">{each}</span>
+              <span class="sr-only">{LANGUAGE_NAMES[each]}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   </div>
 </header>
+
+<script>
+  import { LANGUAGE_STORAGE_KEY } from "../../i18n/locales";
+
+  // Remember the language the visitor picks and keep the planner settings, which live in the query string.
+  for (const link of document.querySelectorAll<HTMLAnchorElement>("a[data-language]")) {
+    link.addEventListener("click", () => {
+      try {
+        localStorage.setItem(LANGUAGE_STORAGE_KEY, link.dataset.language ?? "");
+      } catch {
+        // Without storage the choice simply is not remembered.
+      }
+      link.search = location.search;
+    });
+  }
+</script>

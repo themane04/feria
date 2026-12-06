@@ -2,9 +2,12 @@ import { useState, type ReactElement } from "react";
 
 import { CANTONS } from "../../domain/holidays/cantons";
 import type { Canton, Region } from "../../domain/holidays/types";
+import type { Messages } from "../../i18n/types";
+import { regionText } from "../../lib/regionText";
 import { IconChevron, IconMinus, IconPlus } from "../icons";
 
 type Props = {
+  messages: Messages;
   canton: Canton;
   region: Region;
   year: number;
@@ -27,7 +30,8 @@ const CONTROL =
  * @returns The form.
  */
 export const PlannerForm = (props: Props): ReactElement => {
-  const { canton, region, year, years, vacationDays, maxVacationDays } = props;
+  const { messages, canton, region, year, years, vacationDays, maxVacationDays } = props;
+  const texts = messages.form;
   // What the user is typing; an empty or half-typed number stays visible until the field loses focus.
   const [draft, setDraft] = useState<string | null>(null);
   const hasRegions = canton.regions.length > 1;
@@ -42,7 +46,7 @@ export const PlannerForm = (props: Props): ReactElement => {
       <div className={hasRegions ? "grid gap-5 sm:col-span-2 sm:grid-cols-2 lg:col-span-1 lg:grid-cols-1" : ""}>
         <div>
           <label htmlFor="canton" className={LABEL}>
-            Kanton
+            {texts.canton}
           </label>
           <div className="relative">
             <select
@@ -56,7 +60,7 @@ export const PlannerForm = (props: Props): ReactElement => {
             >
               {CANTONS.map((each) => (
                 <option key={each.code} value={each.code}>
-                  {each.name}
+                  {messages.cantons[each.code]}
                 </option>
               ))}
             </select>
@@ -69,7 +73,7 @@ export const PlannerForm = (props: Props): ReactElement => {
         {hasRegions && (
           <div>
             <label htmlFor="region" className={LABEL}>
-              Gebiet
+              {texts.area}
             </label>
             <div className="relative">
               <select
@@ -84,7 +88,7 @@ export const PlannerForm = (props: Props): ReactElement => {
               >
                 {canton.regions.map((each) => (
                   <option key={each.id} value={each.id}>
-                    {each.shortName ?? each.name}
+                    {regionText(messages, canton, each).short}
                   </option>
                 ))}
               </select>
@@ -94,7 +98,7 @@ export const PlannerForm = (props: Props): ReactElement => {
               />
             </div>
             <p id="region-hint" className="mt-1.5 text-sm text-muted">
-              In {canton.name} unterscheiden sich die Feiertage. Gilt für: {region.name}
+              {texts.areaHint(canton.code, regionText(messages, canton, region).name)}
             </p>
           </div>
         )}
@@ -102,12 +106,12 @@ export const PlannerForm = (props: Props): ReactElement => {
 
       <div>
         <label htmlFor="vacation-days" className={LABEL}>
-          Deine Ferientage
+          {texts.vacationDays}
         </label>
         <div className="flex h-12 items-stretch">
           <button
             type="button"
-            aria-label="Einen Ferientag weniger"
+            aria-label={texts.fewer}
             className="grid w-12 shrink-0 place-items-center rounded-l-lg border border-line bg-sheet transition-colors hover:border-ink disabled:opacity-40"
             disabled={vacationDays <= 0}
             onClick={() => {
@@ -138,7 +142,7 @@ export const PlannerForm = (props: Props): ReactElement => {
           />
           <button
             type="button"
-            aria-label="Einen Ferientag mehr"
+            aria-label={texts.more}
             className="grid w-12 shrink-0 place-items-center rounded-r-lg border border-line bg-sheet transition-colors hover:border-ink disabled:opacity-40"
             disabled={vacationDays >= maxVacationDays}
             onClick={() => {
@@ -152,7 +156,7 @@ export const PlannerForm = (props: Props): ReactElement => {
       </div>
 
       <fieldset>
-        <legend className={LABEL}>Jahr</legend>
+        <legend className={LABEL}>{texts.year}</legend>
         <div className="flex h-12 rounded-lg bg-weekend p-1">
           {years.map((each) => (
             <label key={each} className="flex-1 cursor-pointer">

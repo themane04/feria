@@ -11,7 +11,8 @@ const YEARS = [2026, 2027, 2028];
  * Renders the planner as on the home page.
  * @returns The rendered planner.
  */
-const renderPlanner = (): ReturnType<typeof render> => render(<Planner years={YEARS} fallbackYear={2027} />);
+const renderPlanner = (): ReturnType<typeof render> =>
+  render(<Planner locale="de" years={YEARS} fallbackYear={2027} />);
 
 /**
  * The result headline, e.g. "39 Tage frei".

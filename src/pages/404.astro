@@ -1,18 +1,5 @@
 ---
-import BaseLayout from "../components/layout/BaseLayout.astro";
+import NotFoundPage from "../views/NotFoundPage.astro";
 ---
 
-<BaseLayout title="Seite nicht gefunden" noindex>
-  <h1 class="font-display text-5xl leading-[1.02] font-bold sm:text-6xl">Diese Seite gibt es nicht</h1>
-  <p class="mt-4 max-w-prose text-lg text-muted">
-    Vielleicht ist der Link veraltet. Brückentage gibt es jeweils für das laufende und die zwei folgenden Jahre.
-  </p>
-  <p class="mt-8 flex flex-wrap gap-3">
-    <a href="/" class="rounded-lg bg-ink px-5 py-3 font-semibold text-sheet transition-colors hover:bg-ink/85">
-      Zum Planer
-    </a>
-    <a href="/brueckentage/" class="rounded-lg bg-sheet px-5 py-3 font-semibold ring-1 ring-line hover:ring-ink">
-      Alle Brückentage
-    </a>
-  </p>
-</BaseLayout>
+<NotFoundPage locale="de" />

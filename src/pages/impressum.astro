@@ -1,25 +1,5 @@
 ---
-import BaseLayout from "../components/layout/BaseLayout.astro";
-import Prose from "../components/layout/Prose.astro";
+import ImprintPage from "../views/ImprintPage.astro";
 ---
 
-<BaseLayout title="Impressum" description="Wer den Ferienplaner Schweiz betreibt.">
-  <h1 class="font-display text-5xl leading-[1.02] font-bold sm:text-6xl">Impressum</h1>
-  <Prose>
-    <p>
-      Marjan Tomev
-      <br />
-      3250 Lyss
-      <br />
-      Schweiz
-    </p>
-    <p>
-      E-Mail: <a href="mailto:info@vekon.studio">info@vekon.studio</a>
-    </p>
-    <h2>Haftung</h2>
-    <p>
-      Die Angaben auf dieser Website werden sorgfältig geprüft, sind aber ohne Gewähr. Massgebend sind dein
-      Arbeitsvertrag und das Recht deines Kantons.
-    </p>
-  </Prose>
-</BaseLayout>
+<ImprintPage locale="de" />

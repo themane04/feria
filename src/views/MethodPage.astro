@@ -1,0 +1,42 @@
+---
+import BaseLayout from "../components/layout/BaseLayout.astro";
+import ContentBlocks from "../components/layout/ContentBlocks.astro";
+import Prose from "../components/layout/Prose.astro";
+import RichText from "../components/layout/RichText.astro";
+import { CONTACT_EMAIL } from "../config/site";
+import { allSources } from "../domain/holidays/allSources";
+import { DATA_AS_OF } from "../domain/holidays/cantons";
+import { formatDate } from "../i18n/formatDate";
+import { getMessages } from "../i18n/getMessages";
+import { getPageTexts } from "../i18n/getPageTexts";
+import type { Locale } from "../i18n/locales";
+
+type Props = {
+  locale: Locale;
+};
+
+const { locale } = Astro.props;
+const { method } = getPageTexts(locale);
+const sources = allSources();
+---
+
+<BaseLayout locale={locale} title={method.title} description={method.meta}>
+  <h1 class="font-display text-5xl leading-[1.02] font-bold sm:text-6xl">{method.title}</h1>
+  <Prose>
+    <ContentBlocks blocks={method.blocks} />
+    <h2>{method.sourcesTitle}</h2>
+    <p>{method.checked(formatDate(getMessages(locale), DATA_AS_OF, "full"))}</p>
+    <ul>
+      {sources.map((source) => (
+        <li>
+          <a href={source.url} rel="noopener">
+            {source.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p>
+      <RichText text={method.errors} values={{ email: `[${CONTACT_EMAIL}](mailto:${CONTACT_EMAIL})` }} />
+    </p>
+  </Prose>
+</BaseLayout>

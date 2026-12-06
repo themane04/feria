@@ -1,6 +1,9 @@
 import type { ReactElement } from "react";
 
+import type { Messages } from "../../i18n/types";
+
 type Props = {
+  messages: Messages;
   showVacation: boolean;
 };
 
@@ -9,16 +12,16 @@ type Props = {
  * @param props - Whether vacation colors are shown.
  * @returns The legend.
  */
-export const CalendarLegend = ({ showVacation }: Props): ReactElement => {
+export const CalendarLegend = ({ messages, showVacation }: Props): ReactElement => {
   const entries = [
     ...(showVacation
       ? [
-          { swatch: "bg-vacation", label: "Ferientag" },
-          { swatch: "bg-vacation-soft", label: "Frei am Stück" },
+          { swatch: "bg-vacation", label: messages.calendar.legendVacation },
+          { swatch: "bg-vacation-soft", label: messages.calendar.legendInBlock },
         ]
       : []),
-    { swatch: "bg-holiday-soft ring-1 ring-holiday/50 ring-inset", label: "Feiertag" },
-    { swatch: "bg-weekend", label: "Wochenende" },
+    { swatch: "bg-holiday-soft ring-1 ring-holiday/50 ring-inset", label: messages.calendar.legendHoliday },
+    { swatch: "bg-weekend", label: messages.calendar.legendWeekend },
   ];
   return (
     <ul className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted">

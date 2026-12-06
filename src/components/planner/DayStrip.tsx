@@ -4,10 +4,10 @@ import { addDays } from "../../domain/calendar/addDays";
 import type { IsoDate } from "../../domain/calendar/isoDate";
 import { isoWeekday } from "../../domain/calendar/isoWeekday";
 import type { Block, PlannerDay } from "../../domain/planner/types";
-
-const WEEKDAY = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"] as const;
+import type { Messages } from "../../i18n/types";
 
 type Props = {
+  messages: Messages;
   block: Block;
   days: ReadonlyMap<IsoDate, PlannerDay>;
 };
@@ -31,7 +31,7 @@ const colorsOf = (day: PlannerDay | undefined, isVacation: boolean): string => {
  * @param props - The break and the planner days.
  * @returns The strip.
  */
-export const DayStrip = ({ block, days }: Props): ReactElement => {
+export const DayStrip = ({ messages, block, days }: Props): ReactElement => {
   const vacation = new Set(block.vacationDates);
   const dates: IsoDate[] = [];
   for (let date = block.start; date <= block.end; date = addDays(date, 1)) dates.push(date);
@@ -43,7 +43,7 @@ export const DayStrip = ({ block, days }: Props): ReactElement => {
           key={date}
           className={`flex w-9 flex-col items-center rounded-md py-1 leading-tight ${colorsOf(days.get(date), vacation.has(date))}`}
         >
-          <span className="text-[0.6875rem]">{WEEKDAY[isoWeekday(date) - 1]}</span>
+          <span className="text-[0.6875rem]">{messages.dates.weekdaysMin[isoWeekday(date) - 1]}</span>
           <span className="font-display text-base font-bold tabular">{Number(date.slice(8, 10))}</span>
         </li>
       ))}

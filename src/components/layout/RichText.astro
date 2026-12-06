@@ -1,0 +1,24 @@
+---
+import { parseLinks } from "../../lib/parseLinks";
+
+type Props = {
+  /** Text with inline links written `[label](href)`. */
+  text: string;
+  /** Values for `{name}` placeholders. */
+  values?: Record<string, string>;
+  linkClass?: string;
+};
+
+const { text, values, linkClass } = Astro.props;
+const parts = parseLinks(text, values);
+---
+
+{parts.map((part) =>
+  part.href === undefined ? (
+    part.text
+  ) : (
+    <a href={part.href} class={linkClass} rel={part.href.startsWith("http") ? "noopener" : undefined}>
+      {part.text}
+    </a>
+  ),
+)}

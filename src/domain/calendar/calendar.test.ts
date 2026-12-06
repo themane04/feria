@@ -3,7 +3,6 @@ import { describe, expect, it } from "vitest";
 import { addDays } from "./addDays";
 import { daysBetween } from "./daysBetween";
 import { easterSunday } from "./easterSunday";
-import { formatDate } from "./formatDate";
 import { isoWeekday } from "./isoWeekday";
 import { monthGrid } from "./monthGrid";
 import { nthWeekdayOfMonth } from "./nthWeekdayOfMonth";
@@ -44,11 +43,6 @@ describe("date helpers", () => {
   it("finds the n-th weekday of a month", () => {
     expect(nthWeekdayOfMonth(2027, 9, 7, 3)).toBe("2027-09-19");
     expect(nthWeekdayOfMonth(2026, 4, 4, 1)).toBe("2026-04-02");
-  });
-
-  it("formats dates in Swiss German", () => {
-    expect(formatDate("2027-05-06", "long")).toBe("Donnerstag, 6. Mai 2027");
-    expect(formatDate("2027-05-06", "short")).toBe("6.5.");
   });
 });
 

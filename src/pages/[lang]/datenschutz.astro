@@ -1,0 +1,14 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+
+import { localePaths } from "../../i18n/staticPaths";
+import PrivacyPage from "../../views/PrivacyPage.astro";
+
+export const getStaticPaths = (() => localePaths()) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { locale } = Astro.props;
+---
+
+<PrivacyPage locale={locale} />

@@ -1,0 +1,32 @@
+---
+import BaseLayout from "../components/layout/BaseLayout.astro";
+import Prose from "../components/layout/Prose.astro";
+import { CONTACT_EMAIL } from "../config/site";
+import { getPageTexts } from "../i18n/getPageTexts";
+import type { Locale } from "../i18n/locales";
+
+type Props = {
+  locale: Locale;
+};
+
+const { locale } = Astro.props;
+const { imprint } = getPageTexts(locale);
+---
+
+<BaseLayout locale={locale} title={imprint.title} description={imprint.meta}>
+  <h1 class="font-display text-5xl leading-[1.02] font-bold sm:text-6xl">{imprint.title}</h1>
+  <Prose>
+    <p>
+      Marjan Tomev
+      <br />
+      3250 Lyss
+      <br />
+      {imprint.country}
+    </p>
+    <p>
+      {imprint.email}: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+    </p>
+    <h2>{imprint.liabilityTitle}</h2>
+    <p>{imprint.liability}</p>
+  </Prose>
+</BaseLayout>

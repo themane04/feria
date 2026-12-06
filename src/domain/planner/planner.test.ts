@@ -52,10 +52,10 @@ describe("buildPlannerDays", () => {
     const days = buildPlannerDays(2027, resolveHolidays(region, 2027));
     expect(days[0]?.date).toBe("2026-12-01");
     expect(days.at(-1)?.date).toBe("2028-01-31");
-    expect(days.find((day) => day.date === "2027-05-06")).toMatchObject({ kind: "holiday", holidayName: "Auffahrt" });
+    expect(days.find((day) => day.date === "2027-05-06")).toMatchObject({ kind: "holiday", holidayId: "auffahrt" });
     expect(days.find((day) => day.date === "2027-08-01")).toMatchObject({
       kind: "weekend",
-      holidayName: "Bundesfeier",
+      holidayId: "bundesfeier",
     });
     expect(days.find((day) => day.date === "2027-05-07")?.kind).toBe("workday");
   });
@@ -70,7 +70,7 @@ describe("optimizePlan", () => {
       end: "2027-03-29",
       vacationDates: ["2027-03-25"],
       freeDays: 5,
-      holidayNames: ["Karfreitag", "Ostermontag"],
+      holidayIds: ["karfreitag", "ostermontag"],
     });
   });
 
@@ -112,7 +112,7 @@ describe("optimizePlan", () => {
   it("prefers real breaks over long weekends", () => {
     const { blocks } = plan("ZH", 2027, 20).plan;
     expect(blocks.every((block) => block.freeDays >= 4)).toBe(true);
-    expect(blocks.find((block) => block.holidayNames.includes("Karfreitag"))?.freeDays).toBeGreaterThanOrEqual(10);
+    expect(blocks.find((block) => block.holidayIds.includes("karfreitag"))?.freeDays).toBeGreaterThanOrEqual(10);
   });
 
   it("finds the true optimum on a small calendar (checked by brute force)", () => {
@@ -161,7 +161,7 @@ describe("optimizePlan", () => {
 describe("findBridgeDays", () => {
   it("lists the classic bridges of Zurich 2027 in date order", () => {
     const { bridges } = plan("ZH", 2027, 0);
-    const ascension = bridges.find((bridge) => bridge.holidayNames.includes("Auffahrt"));
+    const ascension = bridges.find((bridge) => bridge.holidayIds.includes("auffahrt"));
     expect(ascension).toMatchObject({ vacationDates: ["2027-05-07"], freeDays: 4, efficiency: 4 });
     const starts = bridges.map((bridge) => bridge.start);
     expect(starts).toEqual(starts.toSorted((a, b) => a.localeCompare(b)));

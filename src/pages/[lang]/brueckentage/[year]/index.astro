@@ -1,0 +1,15 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+
+import { PREFIXED_LOCALES } from "../../../../i18n/locales";
+import { yearPaths } from "../../../../i18n/staticPaths";
+import BridgesYearPage from "../../../../views/BridgesYearPage.astro";
+
+export const getStaticPaths = (() => yearPaths(PREFIXED_LOCALES)) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { locale, year } = Astro.props;
+---
+
+<BridgesYearPage locale={locale} year={year} />

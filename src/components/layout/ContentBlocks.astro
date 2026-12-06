@@ -1,0 +1,31 @@
+---
+import type { ContentBlock } from "../../i18n/types";
+
+import RichText from "./RichText.astro";
+
+type Props = {
+  blocks: readonly ContentBlock[];
+};
+
+const { blocks } = Astro.props;
+---
+
+{blocks.map((block) => {
+  if (block.kind === "h2") return <h2>{block.text}</h2>;
+  if (block.kind === "ul") {
+    return (
+      <ul>
+        {block.items.map((item) => (
+          <li>
+            <RichText text={item} />
+          </li>
+        ))}
+      </ul>
+    );
+  }
+  return (
+    <p class={block.kind === "lead" ? "text-lg" : undefined}>
+      <RichText text={block.text} />
+    </p>
+  );
+})}

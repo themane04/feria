@@ -4,8 +4,11 @@ import { MAX_VACATION_DAYS } from "../../config/site";
 import type { HolidayId } from "../../domain/holidays/types";
 import { createIcs } from "../../domain/ics/createIcs";
 import { planYear } from "../../domain/planner/planYear";
+import { formatDate } from "../../i18n/formatDate";
+import { getMessages } from "../../i18n/getMessages";
+import type { Locale } from "../../i18n/locales";
+import type { Messages } from "../../i18n/types";
 import { downloadFile } from "../../lib/downloadFile";
-import { formatDays } from "../../lib/formatDays";
 import {
   activeHolidayIds,
   clampVacationDays,
@@ -22,6 +25,7 @@ import { HolidayChecklist } from "./HolidayChecklist";
 import { PlannerForm } from "./PlannerForm";
 
 type Props = {
+  locale: Locale;
   years: readonly number[];
   /** Year shown when the URL names none. */
   fallbackYear: number;
@@ -47,11 +51,32 @@ const toggleHoliday = (state: PlannerState, id: HolidayId, isActive: boolean): P
 };
 
 /**
+ * The calendar file of a plan, with titles and descriptions in the user's language.
+ * @param messages - Texts of the language.
+ * @param blocks - The planned blocks.
+ * @returns The iCalendar text.
+ */
+const calendarFile = (messages: Messages, blocks: Parameters<typeof createIcs>[0]): string =>
+  createIcs(blocks, new Date(), {
+    summary: (block) => messages.ics.summary(block.freeDays),
+    description: (block) => {
+      const text = messages.ics.description(
+        block.vacationDates.map((date) => formatDate(messages, date, "medium")).join(", "),
+        block.freeDays,
+      );
+      const holidays = block.holidayIds.map((id) => messages.holidays[id]).join(", ");
+      return holidays === "" ? text : `${text} (${holidays})`;
+    },
+  });
+
+/**
  * The interactive planner. All settings live in the URL, so every plan can be bookmarked and shared.
- * @param props - The years on offer.
+ * @param props - Language and the years on offer.
  * @returns The planner.
  */
-export const Planner = ({ years, fallbackYear }: Props): ReactElement => {
+export const Planner = ({ locale, years, fallbackYear }: Props): ReactElement => {
+  const messages = getMessages(locale);
+  const texts = messages.planner;
   const search = useSearch();
   const state = parsePlannerState(search, years, fallbackYear);
   const active = activeHolidayIds(state);
@@ -69,6 +94,7 @@ export const Planner = ({ years, fallbackYear }: Props): ReactElement => {
   return (
     <div>
       <PlannerForm
+        messages={messages}
         canton={state.canton}
         region={state.region}
         year={state.year}
@@ -93,17 +119,13 @@ export const Planner = ({ years, fallbackYear }: Props): ReactElement => {
         <div aria-live="polite" className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4">
           <div>
             <h2 id="result-heading" className="font-display text-4xl leading-tight font-bold sm:text-5xl">
-              {plan.blocks.length === 0
-                ? "Noch keine Ferien geplant"
-                : `${formatDays(plan.freeDays, "Tag", "Tage")} frei`}
+              {plan.blocks.length === 0 ? texts.noneTitle : texts.freeDays(plan.freeDays)}
             </h2>
             <p className="mt-1 text-lg text-muted">
               {plan.blocks.length === 0
-                ? "Gib oben an, wie viele Ferientage du hast."
-                : `mit ${formatDays(plan.vacationDaysUsed, "Ferientag", "Ferientagen")}, verteilt auf ${formatDays(plan.blocks.length, "Ferienblock", "Ferienblöcke")} im Jahr ${String(state.year)}.`}
-              {leftover > 0 &&
-                plan.vacationDaysUsed > 0 &&
-                ` ${formatDays(leftover, "Ferientag bleibt", "Ferientage bleiben")} übrig.`}
+                ? texts.noneHint
+                : texts.summary(plan.vacationDaysUsed, plan.blocks.length, state.year)}
+              {leftover > 0 && plan.vacationDaysUsed > 0 && ` ${texts.leftover(leftover)}`}
             </p>
           </div>
           {plan.blocks.length > 0 && (
@@ -112,41 +134,39 @@ export const Planner = ({ years, fallbackYear }: Props): ReactElement => {
               className="inline-flex h-12 items-center gap-2 rounded-lg bg-ink px-5 font-semibold text-sheet transition-colors hover:bg-ink/85"
               onClick={() => {
                 downloadFile(
-                  createIcs(plan.blocks, new Date()),
-                  `ferien-${state.canton.slug}-${String(state.year)}.ics`,
+                  calendarFile(messages, plan.blocks),
+                  `${texts.fileName}-${state.canton.slug}-${String(state.year)}.ics`,
                   "text/calendar;charset=utf-8",
                 );
               }}
             >
               <IconCalendarAdd aria-hidden="true" className="size-5" />
-              Zum Kalender hinzufügen
+              {texts.addToCalendar}
             </button>
           )}
         </div>
         <div className="mt-6">
-          <BreakList blocks={plan.blocks} days={days} emptyText="Mit 0 Ferientagen gibt es nichts zu planen." />
+          <BreakList messages={messages} blocks={plan.blocks} days={days} emptyText={texts.emptyBudget} />
         </div>
       </section>
 
       <section aria-labelledby="calendar-heading" className="mt-16">
         <h2 id="calendar-heading" className="font-display text-3xl font-bold sm:text-4xl">
-          Dein Jahr {state.year}
+          {texts.calendarTitle(state.year)}
         </h2>
-        <p className="mt-1 mb-6 text-muted">Alle Ferientage und Feiertage auf einen Blick.</p>
-        <YearCalendar year={state.year} days={days} blocks={plan.blocks} />
+        <p className="mt-1 mb-6 text-muted">{texts.calendarIntro}</p>
+        <YearCalendar messages={messages} year={state.year} days={days} blocks={plan.blocks} />
       </section>
 
       <section aria-labelledby="holidays-heading" className="mt-16">
         <h2 id="holidays-heading" className="font-display text-3xl font-bold sm:text-4xl">
-          Feiertage im Kanton {state.canton.name}
+          {texts.holidaysTitle(state.canton.code)}
         </h2>
-        <p className="mt-1 mb-6 max-w-prose text-muted">
-          Hast du an einem dieser Tage nicht frei? Entferne den Haken, dann zählt er als Arbeitstag und der Plan passt
-          sich an.
-        </p>
+        <p className="mt-1 mb-6 max-w-prose text-muted">{texts.holidaysIntro}</p>
         <fieldset>
-          <legend className="sr-only">Welche Feiertage hast du frei?</legend>
+          <legend className="sr-only">{texts.holidaysLegend}</legend>
           <HolidayChecklist
+            messages={messages}
             holidays={holidays}
             active={active}
             onToggle={(id, isActive) => {

@@ -22,8 +22,6 @@ export const toBlock = (days: readonly PlannerDay[], startIndex: number, endInde
     vacationDays: vacation.reduce((sum, day) => sum + dayCost(day.kind), 0) / 2,
     freeDays: range.length,
     // Only holidays on working days make the break; one on a weekend would be free anyway.
-    holidayNames: range.flatMap((day) =>
-      day.holidayName === undefined || day.kind === "weekend" ? [] : [day.holidayName],
-    ),
+    holidayIds: range.flatMap((day) => (day.holidayId === undefined || day.kind === "weekend" ? [] : [day.holidayId])),
   };
 };

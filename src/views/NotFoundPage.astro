@@ -1,0 +1,32 @@
+---
+import BaseLayout from "../components/layout/BaseLayout.astro";
+import { getPageTexts } from "../i18n/getPageTexts";
+import type { Locale } from "../i18n/locales";
+import { localizePath } from "../i18n/localizePath";
+
+type Props = {
+  locale: Locale;
+};
+
+const { locale } = Astro.props;
+const { notFound } = getPageTexts(locale);
+---
+
+<BaseLayout locale={locale} title={notFound.metaTitle} noindex>
+  <h1 class="font-display text-5xl leading-[1.02] font-bold sm:text-6xl">{notFound.title}</h1>
+  <p class="mt-4 max-w-prose text-lg text-muted">{notFound.text}</p>
+  <p class="mt-8 flex flex-wrap gap-3">
+    <a
+      href={localizePath(locale, "/")}
+      class="rounded-lg bg-ink px-5 py-3 font-semibold text-sheet transition-colors hover:bg-ink/85"
+    >
+      {notFound.toPlanner}
+    </a>
+    <a
+      href={localizePath(locale, "/brueckentage/")}
+      class="rounded-lg bg-sheet px-5 py-3 font-semibold ring-1 ring-line hover:ring-ink"
+    >
+      {notFound.allBridges}
+    </a>
+  </p>
+</BaseLayout>

@@ -41,7 +41,7 @@ const BJ: Source = {
 
 const CHRISTMAS_RULE = {
   condition: "notWhenChristmasIsMondayOrFriday",
-  note: "Entfällt, wenn Weihnachten auf einen Montag oder Freitag fällt",
+  note: "christmasRule",
 } as const;
 
 /** The core of the Catholic holidays in central Switzerland. */
@@ -68,7 +68,7 @@ const NORTHWEST_LEGAL: readonly CantonHoliday[] = [
   legal("stephanstag"),
 ];
 
-const SOLOTHURN_CUSTOMARY_NOTE = "Kantonal nicht festgelegt, aber in den meisten Betrieben frei";
+const SOLOTHURN_CUSTOMARY_NOTE = "solothurnCustomary" as const;
 
 const SOLOTHURN_CUSTOMARY: readonly CantonHoliday[] = [
   customary("berchtoldstag", { note: SOLOTHURN_CUSTOMARY_NOTE }),
@@ -85,14 +85,12 @@ export const CANTONS: readonly Canton[] = [
   {
     code: "ZH",
     slug: "zuerich",
-    name: "Zürich",
     regions: [
       {
         id: "kanton",
-        name: "Ganzer Kanton",
         holidays: [
           legal("neujahr"),
-          customary("berchtoldstag", { note: "In den meisten Betrieben frei" }),
+          customary("berchtoldstag", { note: "mostCompaniesOff" }),
           legal("karfreitag"),
           legal("ostermontag"),
           legal("tagDerArbeit"),
@@ -114,11 +112,9 @@ export const CANTONS: readonly Canton[] = [
   {
     code: "BE",
     slug: "bern",
-    name: "Bern",
     regions: [
       {
         id: "kanton",
-        name: "Ganzer Kanton",
         holidays: [
           legal("neujahr"),
           legal("berchtoldstag"),
@@ -136,11 +132,9 @@ export const CANTONS: readonly Canton[] = [
   {
     code: "LU",
     slug: "luzern",
-    name: "Luzern",
     regions: [
       {
         id: "kanton",
-        name: "Ganzer Kanton",
         holidays: [
           legal("neujahr"),
           customary("berchtoldstag"),
@@ -162,11 +156,9 @@ export const CANTONS: readonly Canton[] = [
   {
     code: "UR",
     slug: "uri",
-    name: "Uri",
     regions: [
       {
         id: "kanton",
-        name: "Ganzer Kanton",
         holidays: [
           ...CENTRAL_LEGAL,
           customary("dreikoenigstag"),
@@ -182,11 +174,9 @@ export const CANTONS: readonly Canton[] = [
   {
     code: "SZ",
     slug: "schwyz",
-    name: "Schwyz",
     regions: [
       {
         id: "kanton",
-        name: "Ganzer Kanton",
         holidays: [
           legal("neujahr"),
           customary("dreikoenigstag"),
@@ -209,11 +199,9 @@ export const CANTONS: readonly Canton[] = [
   {
     code: "OW",
     slug: "obwalden",
-    name: "Obwalden",
     regions: [
       {
         id: "kanton",
-        name: "Ganzer Kanton",
         holidays: [
           ...CENTRAL_LEGAL,
           customary("berchtoldstag"),
@@ -229,11 +217,9 @@ export const CANTONS: readonly Canton[] = [
   {
     code: "NW",
     slug: "nidwalden",
-    name: "Nidwalden",
     regions: [
       {
         id: "kanton",
-        name: "Ganzer Kanton",
         holidays: [
           ...CENTRAL_LEGAL,
           customary("berchtoldstag"),
@@ -249,18 +235,16 @@ export const CANTONS: readonly Canton[] = [
   {
     code: "GL",
     slug: "glarus",
-    name: "Glarus",
     regions: [
       {
         id: "kanton",
-        name: "Ganzer Kanton",
         holidays: [
           legal("neujahr"),
           customary("berchtoldstag"),
           legal("karfreitag"),
           legal("ostermontag"),
           legal("naefelserFahrt", {
-            note: "Erster Donnerstag im April, eine Woche später, wenn er in die Karwoche fällt",
+            note: "naefelserDate",
           }),
           legal("auffahrt"),
           customary("pfingstmontag"),
@@ -275,11 +259,9 @@ export const CANTONS: readonly Canton[] = [
   {
     code: "ZG",
     slug: "zug",
-    name: "Zug",
     regions: [
       {
         id: "kanton",
-        name: "Ganzer Kanton",
         holidays: [
           ...CENTRAL_LEGAL,
           customary("berchtoldstag"),
@@ -294,13 +276,9 @@ export const CANTONS: readonly Canton[] = [
   {
     code: "FR",
     slug: "freiburg",
-    name: "Freiburg",
-    localName: "Fribourg",
     regions: [
       {
         id: "katholisch",
-        name: "Gemeinden mit vorwiegend katholischer Bevölkerung",
-        shortName: "Katholische Gemeinden",
         holidays: [
           ...CENTRAL_LEGAL,
           customary("berchtoldstag"),
@@ -311,8 +289,6 @@ export const CANTONS: readonly Canton[] = [
       },
       {
         id: "reformiert",
-        name: "Gemeinden mit vorwiegend reformierter Bevölkerung (z. B. Murten, Kerzers)",
-        shortName: "Reformierte Gemeinden",
         holidays: [
           legal("neujahr"),
           legal("berchtoldstag"),
@@ -330,16 +306,13 @@ export const CANTONS: readonly Canton[] = [
   {
     code: "SO",
     slug: "solothurn",
-    name: "Solothurn",
     regions: [
       {
         id: "kanton",
-        name: "Kanton ohne Bezirk Bucheggberg",
-        shortName: "Ohne Bucheggberg",
         holidays: [
           legal("neujahr"),
           legal("karfreitag"),
-          legal("tagDerArbeit", { halfDay: true, note: "Frei ab 12 Uhr" }),
+          legal("tagDerArbeit", { halfDay: true, note: "fromNoon" }),
           legal("auffahrt"),
           legal("fronleichnam"),
           legal("mariaeHimmelfahrt"),
@@ -350,12 +323,10 @@ export const CANTONS: readonly Canton[] = [
       },
       {
         id: "bucheggberg",
-        name: "Bezirk Bucheggberg",
-        shortName: "Bezirk Bucheggberg",
         holidays: [
           legal("neujahr"),
           legal("karfreitag"),
-          legal("tagDerArbeit", { halfDay: true, note: "Frei ab 12 Uhr" }),
+          legal("tagDerArbeit", { halfDay: true, note: "fromNoon" }),
           legal("auffahrt"),
           legal("weihnachten"),
           ...SOLOTHURN_CUSTOMARY,
@@ -374,32 +345,27 @@ export const CANTONS: readonly Canton[] = [
   {
     code: "BS",
     slug: "basel-stadt",
-    name: "Basel-Stadt",
-    regions: [{ id: "kanton", name: "Ganzer Kanton", holidays: NORTHWEST_LEGAL }],
+    regions: [{ id: "kanton", holidays: NORTHWEST_LEGAL }],
     sources: [SECO],
   },
   {
     code: "BL",
     slug: "basel-landschaft",
-    name: "Basel-Landschaft",
-    regions: [{ id: "kanton", name: "Ganzer Kanton", holidays: NORTHWEST_LEGAL }],
+    regions: [{ id: "kanton", holidays: NORTHWEST_LEGAL }],
     sources: [SECO],
   },
   {
     code: "SH",
     slug: "schaffhausen",
-    name: "Schaffhausen",
-    regions: [{ id: "kanton", name: "Ganzer Kanton", holidays: [...NORTHWEST_LEGAL, customary("berchtoldstag")] }],
+    regions: [{ id: "kanton", holidays: [...NORTHWEST_LEGAL, customary("berchtoldstag")] }],
     sources: [SECO, BJ],
   },
   {
     code: "AR",
     slug: "appenzell-ausserrhoden",
-    name: "Appenzell Ausserrhoden",
     regions: [
       {
         id: "kanton",
-        name: "Ganzer Kanton",
         holidays: [
           legal("neujahr"),
           legal("karfreitag"),
@@ -416,11 +382,9 @@ export const CANTONS: readonly Canton[] = [
   {
     code: "AI",
     slug: "appenzell-innerrhoden",
-    name: "Appenzell Innerrhoden",
     regions: [
       {
         id: "kanton",
-        name: "Ganzer Kanton",
         holidays: [
           legal("neujahr"),
           legal("karfreitag"),
@@ -429,7 +393,7 @@ export const CANTONS: readonly Canton[] = [
           legal("pfingstmontag"),
           legal("fronleichnam"),
           customary("mariaeHimmelfahrt"),
-          customary("mauritiustag", { note: "Nicht im Bezirk Oberegg" }),
+          customary("mauritiustag", { note: "notOberegg" }),
           customary("allerheiligen"),
           customary("mariaeEmpfaengnis"),
           legal("weihnachten"),
@@ -442,11 +406,9 @@ export const CANTONS: readonly Canton[] = [
   {
     code: "SG",
     slug: "st-gallen",
-    name: "St. Gallen",
     regions: [
       {
         id: "kanton",
-        name: "Ganzer Kanton",
         holidays: [
           legal("neujahr"),
           customary("berchtoldstag"),
@@ -465,11 +427,9 @@ export const CANTONS: readonly Canton[] = [
   {
     code: "GR",
     slug: "graubuenden",
-    name: "Graubünden",
     regions: [
       {
         id: "kanton",
-        name: "Ganzer Kanton",
         holidays: [
           legal("neujahr"),
           legal("karfreitag"),
@@ -486,12 +446,9 @@ export const CANTONS: readonly Canton[] = [
   {
     code: "AG",
     slug: "aargau",
-    name: "Aargau",
     regions: [
       {
         id: "aarau-brugg-kulm-lenzburg-zofingen",
-        name: "Bezirke Aarau, Brugg, Kulm, Lenzburg, Zofingen und Gemeinde Bergdietikon",
-        shortName: "Aarau, Brugg, Kulm, Lenzburg, Zofingen",
         holidays: [
           legal("neujahr"),
           legal("berchtoldstag"),
@@ -505,8 +462,6 @@ export const CANTONS: readonly Canton[] = [
       },
       {
         id: "baden",
-        name: "Bezirk Baden (ohne Bergdietikon)",
-        shortName: "Bezirk Baden",
         holidays: [
           legal("neujahr"),
           legal("karfreitag"),
@@ -520,8 +475,6 @@ export const CANTONS: readonly Canton[] = [
       },
       {
         id: "bremgarten",
-        name: "Bezirk Bremgarten",
-        shortName: "Bezirk Bremgarten",
         holidays: [
           legal("neujahr"),
           legal("karfreitag"),
@@ -535,14 +488,10 @@ export const CANTONS: readonly Canton[] = [
       },
       {
         id: "laufenburg-muri",
-        name: "Bezirke Laufenburg und Muri, Hellikon, Mumpf, Obermumpf, Schupfart, Stein und Wegenstetten",
-        shortName: "Laufenburg, Muri und Umgebung",
         holidays: CENTRAL_LEGAL,
       },
       {
         id: "rheinfelden",
-        name: "Kaiseraugst, Magden, Möhlin, Olsberg, Rheinfelden, Wallbach, Zeiningen und Zuzgen",
-        shortName: "Rheinfelden und Umgebung",
         holidays: [
           legal("neujahr"),
           legal("karfreitag"),
@@ -556,8 +505,6 @@ export const CANTONS: readonly Canton[] = [
       },
       {
         id: "zurzach",
-        name: "Bezirk Zurzach",
-        shortName: "Bezirk Zurzach",
         holidays: [
           legal("neujahr"),
           legal("berchtoldstag"),
@@ -581,11 +528,9 @@ export const CANTONS: readonly Canton[] = [
   {
     code: "TG",
     slug: "thurgau",
-    name: "Thurgau",
     regions: [
       {
         id: "kanton",
-        name: "Ganzer Kanton",
         holidays: [
           legal("neujahr"),
           legal("berchtoldstag"),
@@ -604,12 +549,9 @@ export const CANTONS: readonly Canton[] = [
   {
     code: "TI",
     slug: "tessin",
-    name: "Tessin",
-    localName: "Ticino",
     regions: [
       {
         id: "kanton",
-        name: "Ganzer Kanton",
         holidays: [
           legal("neujahr"),
           legal("dreikoenigstag"),
@@ -633,12 +575,9 @@ export const CANTONS: readonly Canton[] = [
   {
     code: "VD",
     slug: "waadt",
-    name: "Waadt",
-    localName: "Vaud",
     regions: [
       {
         id: "kanton",
-        name: "Ganzer Kanton",
         holidays: [
           legal("neujahr"),
           legal("berchtoldstag"),
@@ -656,12 +595,9 @@ export const CANTONS: readonly Canton[] = [
   {
     code: "VS",
     slug: "wallis",
-    name: "Wallis",
-    localName: "Valais",
     regions: [
       {
         id: "kanton",
-        name: "Ganzer Kanton",
         holidays: [
           legal("neujahr"),
           customary("berchtoldstag"),
@@ -683,25 +619,22 @@ export const CANTONS: readonly Canton[] = [
   {
     code: "NE",
     slug: "neuenburg",
-    name: "Neuenburg",
-    localName: "Neuchâtel",
     regions: [
       {
         id: "kanton",
-        name: "Ganzer Kanton",
         holidays: [
           legal("neujahr"),
-          customary("berchtoldstag", { note: "Gesetzlicher Feiertag, wenn Neujahr auf einen Sonntag fällt" }),
+          customary("berchtoldstag", { note: "legalIfNewYearSunday" }),
           legal("republiktagNeuenburg"),
           legal("karfreitag"),
-          customary("ostermontag", { note: "Läden und Verwaltung geschlossen" }),
+          customary("ostermontag", { note: "shopsClosed" }),
           legal("tagDerArbeit"),
           legal("auffahrt"),
-          customary("pfingstmontag", { note: "Läden und Verwaltung geschlossen" }),
-          legal("fronleichnam", { note: "Nur in der Gemeinde Le Landeron", activeByDefault: false }),
-          customary("bettagsmontag", { note: "Läden und Verwaltung geschlossen" }),
+          customary("pfingstmontag", { note: "shopsClosed" }),
+          legal("fronleichnam", { note: "onlyLeLanderon", activeByDefault: false }),
+          customary("bettagsmontag", { note: "shopsClosed" }),
           legal("weihnachten"),
-          customary("stephanstag", { note: "Gesetzlicher Feiertag, wenn Weihnachten auf einen Sonntag fällt" }),
+          customary("stephanstag", { note: "legalIfChristmasSunday" }),
         ],
       },
     ],
@@ -720,12 +653,9 @@ export const CANTONS: readonly Canton[] = [
   {
     code: "GE",
     slug: "genf",
-    name: "Genf",
-    localName: "Genève",
     regions: [
       {
         id: "kanton",
-        name: "Ganzer Kanton",
         holidays: [
           legal("neujahr"),
           legal("karfreitag"),
@@ -743,11 +673,9 @@ export const CANTONS: readonly Canton[] = [
   {
     code: "JU",
     slug: "jura",
-    name: "Jura",
     regions: [
       {
         id: "kanton",
-        name: "Ganzer Kanton",
         holidays: [
           legal("neujahr"),
           customary("berchtoldstag"),

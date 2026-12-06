@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import type { Block } from "../planner/types";
 
-import { createIcs } from "./createIcs";
+import { createIcs, type IcsTexts } from "./createIcs";
 
 const block: Block = {
   start: "2027-05-06",
@@ -10,11 +10,16 @@ const block: Block = {
   vacationDates: ["2027-05-07"],
   vacationDays: 1,
   freeDays: 4,
-  holidayNames: ["Auffahrt"],
+  holidayIds: ["auffahrt"],
+};
+
+const TEXTS: IcsTexts = {
+  summary: (each) => `Ferien: ${String(each.freeDays)} Tage frei`,
+  description: (each) => `Ferien eingeben: ${each.vacationDates.join(", ")}, ${each.holidayIds.join(", ")}\nfrei`,
 };
 
 describe("createIcs", () => {
-  const ics = createIcs([block], new Date("2026-12-05T10:20:30.000Z"));
+  const ics = createIcs([block], new Date("2026-12-05T10:20:30.000Z"), TEXTS);
   const lines = ics.split("\r\n");
 
   it("writes a valid calendar with CRLF line endings", () => {
@@ -31,7 +36,10 @@ describe("createIcs", () => {
   });
 
   it("escapes backslashes, semicolons, commas and newlines", () => {
-    const tricky = createIcs([{ ...block, holidayNames: ["A;B", "C\\D"] }], new Date(0)).replaceAll("\r\n ", "");
+    const tricky = createIcs([block], new Date(0), { ...TEXTS, description: () => "(A;B, C\\D)" }).replaceAll(
+      "\r\n ",
+      "",
+    );
     expect(tricky).toContain("(A\\;B\\, C\\\\D)");
   });
 

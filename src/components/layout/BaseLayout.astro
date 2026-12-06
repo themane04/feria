@@ -1,13 +1,18 @@
 ---
 import { Font } from "astro:assets";
 
-import { SITE_DESCRIPTION, SITE_NAME } from "../../config/site";
+import { SITE_NAME } from "../../config/site";
+import { getPageTexts } from "../../i18n/getPageTexts";
+import { DEFAULT_LOCALE, LOCALE_TAGS, LOCALES, OG_LOCALES, type Locale } from "../../i18n/locales";
+import { localizePath, splitLocale } from "../../i18n/localizePath";
+import { REDIRECT_SCRIPT } from "../../i18n/redirectScript";
 
 import "../../styles/global.css";
 import SiteFooter from "./SiteFooter.astro";
 import SiteHeader from "./SiteHeader.astro";
 
 type Props = {
+  locale: Locale;
   /** Page title without the site name. Leave out on the home page. */
   title?: string;
   description?: string;
@@ -15,34 +20,50 @@ type Props = {
   noindex?: boolean;
 };
 
-const { title, description = SITE_DESCRIPTION, noindex = false } = Astro.props;
+const { locale, title, description, noindex = false } = Astro.props;
+const texts = getPageTexts(locale);
 const fullTitle = title === undefined ? SITE_NAME : `${title} | ${SITE_NAME}`;
-const canonical = new URL(Astro.url.pathname, Astro.site);
+const metaDescription = description ?? texts.site.description;
+const { path } = splitLocale(Astro.url.pathname);
+const urlIn = (each: Locale): URL => new URL(localizePath(each, path), Astro.site);
+const canonical = urlIn(locale);
 const ogImage = new URL("/og-image.png", Astro.site);
 ---
 
 <!doctype html>
-<html lang="de-CH">
+<html lang={LOCALE_TAGS[locale]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
-    <meta name="description" content={description} />
+    <script is:inline set:html={REDIRECT_SCRIPT} />
+    <meta name="description" content={metaDescription} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
+    {!noindex && (
+      <>
+        {LOCALES.map((each) => (
+          <link rel="alternate" hreflang={LOCALE_TAGS[each]} href={urlIn(each)} />
+        ))}
+        <link rel="alternate" hreflang="x-default" href={urlIn(DEFAULT_LOCALE)} />
+      </>
+    )}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#f4f5f7" />
     <meta property="og:type" content="website" />
-    <meta property="og:locale" content="de_CH" />
+    <meta property="og:locale" content={OG_LOCALES[locale]} />
+    {LOCALES.filter((each) => each !== locale).map((each) => (
+      <meta property="og:locale:alternate" content={OG_LOCALES[each]} />
+    ))}
     <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
+    <meta property="og:description" content={metaDescription} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Ferienplaner: Mehr frei mit weniger Ferientagen" />
+    <meta property="og:image:alt" content={texts.site.ogImageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     <Font cssVariable="--font-source-sans" preload />
     <Font cssVariable="--font-sofia-condensed" preload />
@@ -52,12 +73,12 @@ const ogImage = new URL("/og-image.png", Astro.site);
       href="#main"
       class="sr-only rounded-md bg-ink px-4 py-2 font-semibold text-sheet focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-10"
     >
-      Zum Inhalt springen
+      {texts.layout.skipLink}
     </a>
-    <SiteHeader />
+    <SiteHeader locale={locale} path={path} />
     <main id="main" class="mx-auto w-full max-w-5xl flex-1 px-5 pt-8 pb-20 sm:px-8 sm:pt-12">
       <slot />
     </main>
-    <SiteFooter />
+    <SiteFooter locale={locale} />
   </body>
 </html>

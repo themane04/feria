@@ -1,5 +1,4 @@
 import { addDays } from "../calendar/addDays";
-import { formatDate } from "../calendar/formatDate";
 import type { IsoDate } from "../calendar/isoDate";
 import type { Block } from "../planner/types";
 
@@ -56,31 +55,20 @@ const icsTimestamp = (date: Date): string =>
     .replaceAll(/[-:]/g, "")
     .replace(/\.\d{3}/, "");
 
-/**
- * Describes a block for the calendar entry: which days to enter as vacation and what it gets you.
- * @param block - Vacation block.
- * @returns The description text.
- */
-const describe = (block: Block): string => {
-  const vacation = block.vacationDates.map((date) => formatDate(date, "medium")).join(", ");
-  const holidays = block.holidayNames.length > 0 ? ` (${block.holidayNames.join(", ")})` : "";
-  return `Ferientage eintragen: ${vacation}\n${block.freeDays} Tage frei am Stück${holidays}`;
+/** The texts of one calendar entry, written by the caller in the user's language. */
+export type IcsTexts = {
+  summary: (block: Block) => string;
+  description: (block: Block) => string;
 };
-
-/**
- * Titles the calendar entry for a block.
- * @param block - Vacation block.
- * @returns The title.
- */
-const summarize = (block: Block): string => `Ferien: ${block.freeDays} Tage frei`;
 
 /**
  * Creates an iCalendar file with one all-day event per vacation block.
  * @param blocks - The planned blocks.
  * @param now - Creation time, written as DTSTAMP.
+ * @param texts - Title and description of each entry.
  * @returns The file content with CRLF line endings.
  */
-export const createIcs = (blocks: readonly Block[], now: Date): string => {
+export const createIcs = (blocks: readonly Block[], now: Date, texts: IcsTexts): string => {
   const stamp = icsTimestamp(now);
   const events = blocks.flatMap((block) => [
     "BEGIN:VEVENT",
@@ -88,8 +76,8 @@ export const createIcs = (blocks: readonly Block[], now: Date): string => {
     `DTSTAMP:${stamp}`,
     `DTSTART;VALUE=DATE:${icsDate(block.start)}`,
     `DTEND;VALUE=DATE:${icsDate(addDays(block.end, 1))}`,
-    `SUMMARY:${escapeText(summarize(block))}`,
-    `DESCRIPTION:${escapeText(describe(block))}`,
+    `SUMMARY:${escapeText(texts.summary(block))}`,
+    `DESCRIPTION:${escapeText(texts.description(block))}`,
     "END:VEVENT",
   ]);
   const lines = [

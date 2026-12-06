@@ -24,7 +24,7 @@ export const buildPlannerDays = (year: number, holidays: readonly ResolvedHolida
     let kind: DayKind = "workday";
     if (isWeekend(date)) kind = "weekend";
     else if (holiday !== undefined) kind = holiday.halfDay ? "halfHoliday" : "holiday";
-    days.push(holiday === undefined ? { date, kind } : { date, kind, holidayName: holiday.name });
+    days.push(holiday === undefined ? { date, kind } : { date, kind, holidayId: holiday.id });
   }
   return days;
 };

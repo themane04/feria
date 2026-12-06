@@ -31,7 +31,6 @@ const resolve = (holiday: CantonHoliday, year: number): ResolvedHoliday => {
   const definition = HOLIDAY_DEFINITIONS[holiday.id];
   return {
     id: holiday.id,
-    name: definition.name,
     date: definition.dateIn(year),
     tier: holiday.tier,
     halfDay: holiday.halfDay === true,

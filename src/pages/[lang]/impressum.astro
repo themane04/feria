@@ -1,0 +1,14 @@
+---
+import type { GetStaticPaths, InferGetStaticPropsType } from "astro";
+
+import { localePaths } from "../../i18n/staticPaths";
+import ImprintPage from "../../views/ImprintPage.astro";
+
+export const getStaticPaths = (() => localePaths()) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+
+const { locale } = Astro.props;
+---
+
+<ImprintPage locale={locale} />

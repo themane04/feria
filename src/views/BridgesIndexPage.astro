@@ -1,0 +1,44 @@
+---
+import BaseLayout from "../components/layout/BaseLayout.astro";
+import CantonBadges from "../components/layout/CantonBadges.astro";
+import { coveredYears, defaultYear } from "../config/site";
+import { getPageTexts } from "../i18n/getPageTexts";
+import type { Locale } from "../i18n/locales";
+import { localizePath } from "../i18n/localizePath";
+
+type Props = {
+  locale: Locale;
+};
+
+const { locale } = Astro.props;
+const { bridges } = getPageTexts(locale);
+const today = new Date();
+const years = coveredYears(today);
+const year = defaultYear(today);
+---
+
+<BaseLayout locale={locale} title={bridges.indexTitle} description={bridges.indexMeta}>
+  <h1 class="font-display text-5xl leading-[1.02] font-bold sm:text-6xl">{bridges.indexTitle}</h1>
+  <p class="mt-4 max-w-prose text-lg text-muted">{bridges.indexIntro}</p>
+
+  <ul class="mt-8 grid gap-3 sm:grid-cols-3">
+    {years.map((each) => (
+      <li>
+        <a
+          href={localizePath(locale, `/brueckentage/${String(each)}/`)}
+          class="block rounded-2xl bg-sheet p-5 ring-1 ring-line transition-shadow hover:ring-2 hover:ring-ink"
+        >
+          <span class="block font-display text-4xl font-bold">{each}</span>
+          <span class="text-muted">{bridges.yearCard}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+
+  <section aria-labelledby="cantons-heading" class="mt-14">
+    <h2 id="cantons-heading" class="mb-6 font-display text-3xl font-bold sm:text-4xl">
+      {bridges.cantonsHeading(year)}
+    </h2>
+    <CantonBadges locale={locale} year={year} />
+  </section>
+</BaseLayout>

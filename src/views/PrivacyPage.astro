@@ -1,0 +1,21 @@
+---
+import BaseLayout from "../components/layout/BaseLayout.astro";
+import ContentBlocks from "../components/layout/ContentBlocks.astro";
+import Prose from "../components/layout/Prose.astro";
+import { getPageTexts } from "../i18n/getPageTexts";
+import type { Locale } from "../i18n/locales";
+
+type Props = {
+  locale: Locale;
+};
+
+const { locale } = Astro.props;
+const { privacy } = getPageTexts(locale);
+---
+
+<BaseLayout locale={locale} title={privacy.title} description={privacy.meta}>
+  <h1 class="font-display text-5xl leading-[1.02] font-bold sm:text-6xl">{privacy.title}</h1>
+  <Prose>
+    <ContentBlocks blocks={privacy.blocks} />
+  </Prose>
+</BaseLayout>

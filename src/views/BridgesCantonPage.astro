@@ -1,0 +1,113 @@
+---
+import { YearCalendar } from "../components/calendar/YearCalendar";
+import HolidayTable from "../components/holidays/HolidayTable.astro";
+import BaseLayout from "../components/layout/BaseLayout.astro";
+import RichText from "../components/layout/RichText.astro";
+import { BreakList } from "../components/planner/BreakList";
+import { coveredYears } from "../config/site";
+import { resolveHolidays } from "../domain/holidays/resolveHolidays";
+import type { Canton } from "../domain/holidays/types";
+import { defaultActiveIds } from "../domain/planner/defaultActiveIds";
+import { planYear } from "../domain/planner/planYear";
+import { getMessages } from "../i18n/getMessages";
+import { getPageTexts } from "../i18n/getPageTexts";
+import type { Locale } from "../i18n/locales";
+import { localizePath } from "../i18n/localizePath";
+import { regionText } from "../lib/regionText";
+
+type Props = {
+  locale: Locale;
+  year: number;
+  canton: Canton;
+};
+
+const { locale, year, canton } = Astro.props;
+const messages = getMessages(locale);
+const { bridges: texts } = getPageTexts(locale);
+const years = coveredYears(new Date());
+const region = canton.regions[0];
+const { holidays, days, bridges } = planYear(region, year, defaultActiveIds(resolveHolidays(region, year)), 0);
+const plannerUrl = localizePath(locale, `/?kanton=${canton.slug}&jahr=${String(year)}`);
+---
+
+<BaseLayout
+  locale={locale}
+  title={texts.cantonTitle(year, canton.code)}
+  description={texts.cantonMeta(year, canton.code)}
+>
+  <nav aria-label={texts.breadcrumbLabel} class="mb-4 text-sm text-muted">
+    <a href={localizePath(locale, "/brueckentage/")} class="hover:text-ink hover:underline">
+      {texts.breadcrumb}
+    </a>
+    <span aria-hidden="true" class="mx-1.5">
+      /
+    </span>
+    <a href={localizePath(locale, `/brueckentage/${String(year)}/`)} class="hover:text-ink hover:underline">
+      {year}
+    </a>
+  </nav>
+
+  <h1 class="font-display text-5xl leading-[1.02] font-bold text-balance sm:text-6xl">
+    {texts.cantonTitle(year, canton.code)}
+  </h1>
+  <ul aria-label={texts.yearPicker} class="mt-5 flex gap-2">
+    {years.map((each) => (
+      <li>
+        <a
+          href={localizePath(locale, `/brueckentage/${String(each)}/${canton.slug}/`)}
+          aria-current={each === year ? "page" : undefined}
+          class="block rounded-lg bg-sheet px-3.5 py-1.5 font-semibold ring-1 ring-line transition-colors hover:ring-ink aria-[current=page]:bg-ink aria-[current=page]:text-sheet aria-[current=page]:ring-ink"
+        >
+          {each}
+        </a>
+      </li>
+    ))}
+  </ul>
+  <p class="mt-6 max-w-prose text-lg text-muted">
+    <RichText
+      text={texts.cantonIntro}
+      values={{ planner: plannerUrl }}
+      linkClass="text-ink underline underline-offset-4 hover:bg-vacation"
+    />
+  </p>
+  {canton.regions.length > 1 && (
+    <p class="mt-4 max-w-prose rounded-lg bg-vacation-soft px-4 py-3">
+      <RichText
+        text={texts.splitNote(regionText(messages, canton, region).name)}
+        values={{ planner: plannerUrl }}
+        linkClass="underline underline-offset-4"
+      />
+    </p>
+  )}
+
+  <section aria-labelledby="bridges-heading" class="mt-12">
+    <h2 id="bridges-heading" class="mb-6 font-display text-3xl font-bold sm:text-4xl">
+      {texts.bestTitle}
+    </h2>
+    <BreakList messages={messages} blocks={bridges} days={days} emptyText={texts.emptyBest(year)} />
+  </section>
+
+  <section aria-labelledby="calendar-heading" class="mt-16">
+    <h2 id="calendar-heading" class="mb-6 font-display text-3xl font-bold sm:text-4xl">
+      {texts.yearHeading(year)}
+    </h2>
+    <YearCalendar messages={messages} year={year} days={days} blocks={bridges} />
+  </section>
+
+  <section aria-labelledby="holidays-heading" class="mt-16">
+    <h2 id="holidays-heading" class="mb-6 font-display text-3xl font-bold sm:text-4xl">
+      {texts.allHolidays(year)}
+    </h2>
+    <HolidayTable locale={locale} holidays={holidays} caption={texts.holidaysCaption(year, canton.code)} />
+  </section>
+
+  <div class="mt-12 rounded-2xl bg-ink p-6 text-sheet sm:flex sm:items-center sm:justify-between sm:gap-8 sm:p-8">
+    <p class="font-display text-2xl font-bold sm:text-3xl">{texts.ctaTitle}</p>
+    <a
+      href={plannerUrl}
+      class="mt-4 inline-block rounded-lg bg-vacation px-5 py-3 font-semibold text-ink transition-colors hover:bg-sheet sm:mt-0"
+    >
+      {texts.ctaButton}
+    </a>
+  </div>
+</BaseLayout>
