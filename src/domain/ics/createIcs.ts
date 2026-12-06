@@ -72,7 +72,7 @@ export const createIcs = (blocks: readonly Block[], now: Date, texts: IcsTexts):
   const stamp = icsTimestamp(now);
   const events = blocks.flatMap((block) => [
     "BEGIN:VEVENT",
-    `UID:${icsDate(block.start)}-${icsDate(block.end)}@ferienplaner`,
+    `UID:${icsDate(block.start)}-${icsDate(block.end)}@feria`,
     `DTSTAMP:${stamp}`,
     `DTSTART;VALUE=DATE:${icsDate(block.start)}`,
     `DTEND;VALUE=DATE:${icsDate(addDays(block.end, 1))}`,
@@ -83,7 +83,7 @@ export const createIcs = (blocks: readonly Block[], now: Date, texts: IcsTexts):
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Ferienplaner Schweiz//DE",
+    "PRODID:-//Feria//EN",
     "CALSCALE:GREGORIAN",
     "METHOD:PUBLISH",
     ...events,

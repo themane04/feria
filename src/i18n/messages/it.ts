@@ -279,9 +279,10 @@ export const it: Messages = {
 
 export const itPages: PageTexts = {
   site: {
+    tagline: "Pianificare ponti e vacanze in Svizzera",
     description:
       "Pianifica ponti e vacanze in tutti i 26 cantoni: quali giorni prendere per avere il periodo libero più lungo con il minor numero di giorni di vacanza.",
-    ogImageAlt: "Ferienplaner: più giorni liberi con meno giorni di vacanza",
+    ogImageAlt: "Feria: più giorni liberi con meno giorni di vacanza",
   },
   layout: {
     skipLink: "Vai al contenuto",
@@ -407,7 +408,7 @@ export const itPages: PageTexts = {
   },
   imprint: {
     title: "Colophon",
-    meta: "Chi gestisce il Ferienplaner Schweiz.",
+    meta: "Chi gestisce Feria.",
     country: "Svizzera",
     email: "E-mail",
     liabilityTitle: "Responsabilità",
@@ -416,9 +417,9 @@ export const itPages: PageTexts = {
   },
   privacy: {
     title: "Protezione dei dati",
-    meta: "Quali dati tratta il Ferienplaner Schweiz: il meno possibile.",
+    meta: "Quali dati tratta Feria: il meno possibile.",
     blocks: [
-      { kind: "lead", text: "Il Ferienplaner non raccoglie dati su di te." },
+      { kind: "lead", text: "Feria non raccoglie dati su di te." },
       { kind: "h2", text: "Cosa resta nel browser" },
       {
         kind: "p",

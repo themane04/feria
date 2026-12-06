@@ -276,9 +276,10 @@ export const fr: Messages = {
 
 export const frPages: PageTexts = {
   site: {
+    tagline: "Planifier ponts et vacances en Suisse",
     description:
       "Planifie tes ponts et tes vacances dans les 26 cantons : quels jours poser pour profiter du plus long congé possible avec le moins de jours de vacances.",
-    ogImageAlt: "Ferienplaner : plus de congé avec moins de jours de vacances",
+    ogImageAlt: "Feria : plus de congé avec moins de jours de vacances",
   },
   layout: {
     skipLink: "Aller au contenu",
@@ -402,7 +403,7 @@ export const frPages: PageTexts = {
   },
   imprint: {
     title: "Mentions légales",
-    meta: "Qui exploite le Ferienplaner Schweiz.",
+    meta: "Qui exploite Feria.",
     country: "Suisse",
     email: "E-mail",
     liabilityTitle: "Responsabilité",
@@ -411,9 +412,9 @@ export const frPages: PageTexts = {
   },
   privacy: {
     title: "Protection des données",
-    meta: "Les données que traite le Ferienplaner Schweiz : le moins possible.",
+    meta: "Les données que traite Feria : le moins possible.",
     blocks: [
-      { kind: "lead", text: "Le Ferienplaner ne collecte aucune donnée sur toi." },
+      { kind: "lead", text: "Feria ne collecte aucune donnée sur toi." },
       { kind: "h2", text: "Ce qui reste dans ton navigateur" },
       {
         kind: "p",

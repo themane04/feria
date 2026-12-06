@@ -32,7 +32,7 @@ describe("createIcs", () => {
     expect(lines).toContain("DTSTART;VALUE=DATE:20270506");
     expect(lines).toContain("DTEND;VALUE=DATE:20270510");
     expect(lines).toContain("DTSTAMP:20261205T102030Z");
-    expect(lines).toContain("UID:20270506-20270509@ferienplaner");
+    expect(lines).toContain("UID:20270506-20270509@feria");
   });
 
   it("escapes backslashes, semicolons, commas and newlines", () => {

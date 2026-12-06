@@ -1,8 +1,8 @@
-# Ferienplaner Schweiz
+# Feria
 
-**[ferienplaner.vekon.studio](https://ferienplaner.vekon.studio)**
+**[feria.vekon.studio](https://feria.vekon.studio)**
 
-Plan your vacation days around Swiss public holidays, for all 26 cantons. Enter your canton and how many vacation days you have, and the planner shows which days to take off to get the longest breaks for the fewest days.
+Plan your vacation days around Swiss public holidays, for all 26 cantons. The name is Latin for a day off and the root of the word in every national language: Ferien, jours fériés, ferie, firà. Enter your canton and how many vacation days you have, and the planner shows which days to take off to get the longest breaks for the fewest days.
 
 The site is available in all four national languages: German, French, Italian and Romansh.
 

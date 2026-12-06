@@ -238,9 +238,10 @@ export const de: Messages = {
 
 export const dePages: PageTexts = {
   site: {
+    tagline: "Brückentage und Ferien in der Schweiz planen",
     description:
       "Brückentage und Ferien für alle 26 Kantone planen: welche Tage du eingeben musst, um mit möglichst wenig Ferientagen möglichst lange frei zu haben.",
-    ogImageAlt: "Ferienplaner: Mehr frei mit weniger Ferientagen",
+    ogImageAlt: "Feria: Mehr frei mit weniger Ferientagen",
   },
   layout: {
     skipLink: "Zum Inhalt springen",
@@ -324,7 +325,7 @@ export const dePages: PageTexts = {
   },
   method: {
     title: "So rechnen wir",
-    meta: "Welche Feiertage der Ferienplaner kennt, woher die Daten stammen und wie er die besten Ferientage findet.",
+    meta: "Welche Feiertage der Planer kennt, woher die Daten stammen und wie er die besten Ferientage findet.",
     blocks: [
       {
         kind: "lead",
@@ -366,7 +367,7 @@ export const dePages: PageTexts = {
   },
   imprint: {
     title: "Impressum",
-    meta: "Wer den Ferienplaner Schweiz betreibt.",
+    meta: "Wer Feria betreibt.",
     country: "Schweiz",
     email: "E-Mail",
     liabilityTitle: "Haftung",
@@ -375,9 +376,9 @@ export const dePages: PageTexts = {
   },
   privacy: {
     title: "Datenschutz",
-    meta: "Welche Daten der Ferienplaner Schweiz bearbeitet: so wenige wie möglich.",
+    meta: "Welche Daten Feria bearbeitet: so wenige wie möglich.",
     blocks: [
-      { kind: "lead", text: "Der Ferienplaner sammelt keine Daten über dich." },
+      { kind: "lead", text: "Feria sammelt keine Daten über dich." },
       { kind: "h2", text: "Was im Browser bleibt" },
       {
         kind: "p",

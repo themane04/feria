@@ -257,9 +257,10 @@ export const rm: Messages = {
 
 export const rmPages: PageTexts = {
   site: {
+    tagline: "Planisar dis da punt e vacanzas en Svizra",
     description:
       "Planisar dis da punt e vacanzas per tut ils 26 chantuns: tge dis che ti stos prender per avair uschè ditg liber sco pussaivel cun uschè paucs dis da vacanzas sco pussaivel.",
-    ogImageAlt: "Ferienplaner: dapli liber cun main dis da vacanzas",
+    ogImageAlt: "Feria: dapli liber cun main dis da vacanzas",
   },
   layout: {
     skipLink: "Al cuntegn",
@@ -385,7 +386,7 @@ export const rmPages: PageTexts = {
   },
   imprint: {
     title: "Impressum",
-    meta: "Tgi che maina il Ferienplaner Schweiz.",
+    meta: "Tgi che maina Feria.",
     country: "Svizra",
     email: "E-mail",
     liabilityTitle: "Responsabladad",
@@ -394,9 +395,9 @@ export const rmPages: PageTexts = {
   },
   privacy: {
     title: "Protecziun da datas",
-    meta: "Tge datas ch’il Ferienplaner Schweiz elavura: uschè paucas sco pussaivel.",
+    meta: "Tge datas che Feria elavura: uschè paucas sco pussaivel.",
     blocks: [
-      { kind: "lead", text: "Il Ferienplaner na rimna naginas datas davart tai." },
+      { kind: "lead", text: "Feria na rimna naginas datas davart tai." },
       { kind: "h2", text: "Tge che resta en il navigatur" },
       {
         kind: "p",

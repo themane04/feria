@@ -117,6 +117,8 @@ export type Messages = {
 /** Texts of the pages, used only when rendering on the server, so they stay out of the planner's script. */
 export type PageTexts = {
   site: {
+    /** What the site does, after the name in the home page title. */
+    tagline: string;
     description: string;
     ogImageAlt: string;
   };

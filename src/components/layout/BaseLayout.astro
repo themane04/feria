@@ -22,12 +22,12 @@ type Props = {
 
 const { locale, title, description, noindex = false } = Astro.props;
 const texts = getPageTexts(locale);
-const fullTitle = title === undefined ? SITE_NAME : `${title} | ${SITE_NAME}`;
+const fullTitle = title === undefined ? `${SITE_NAME}: ${texts.site.tagline}` : `${title} | ${SITE_NAME}`;
 const metaDescription = description ?? texts.site.description;
 const { path } = splitLocale(Astro.url.pathname);
 const urlIn = (each: Locale): URL => new URL(localizePath(each, path), Astro.site);
 const canonical = urlIn(locale);
-const ogImage = new URL("/og-image.png", Astro.site);
+const ogImage = new URL(`/og-image-${locale}.png`, Astro.site);
 ---
 
 <!doctype html>

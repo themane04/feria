@@ -21,7 +21,7 @@ export const LANGUAGE_NAMES: Readonly<Record<Locale, string>> = {
 };
 
 /** Key under which the browser remembers a language the visitor picked. */
-export const LANGUAGE_STORAGE_KEY = "ferienplaner.language";
+export const LANGUAGE_STORAGE_KEY = "feria.language";
 
 /**
  * Checks whether a string is one of the supported languages.

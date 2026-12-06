@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from "react";
 
-const CHANGE_EVENT = "ferienplaner:search";
+const CHANGE_EVENT = "feria:search";
 
 /**
  * Subscribes to changes of the query string, from navigation or from `replaceSearch`.
