@@ -1,0 +1,14 @@
+# Production on the server (feria.vekon.studio): the host's nginx proxies to this port and handles HTTPS.
+# Deployed by sites-deploy on the server after a green CI run on main.
+name: feria
+
+services:
+  web:
+    build:
+      context: .
+      args:
+        SITE_URL: https://feria.vekon.studio
+    container_name: feria-web
+    ports:
+      - "127.0.0.1:3338:8080"
+    restart: unless-stopped
