@@ -7,8 +7,8 @@ import { defineConfig, fontProviders } from "astro/config";
 
 import { REDIRECT_SCRIPT } from "./src/i18n/redirectScript";
 
-// Netlify sets URL for production builds. SITE_URL overrides it once the domain is fixed.
-const site = process.env.SITE_URL ?? process.env.URL ?? "http://localhost:4321";
+// The public address, set for the production build in docker-compose.prod.yml.
+const site = process.env.SITE_URL ?? "http://localhost:4321";
 
 export default defineConfig({
   site,
