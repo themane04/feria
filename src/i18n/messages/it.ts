@@ -436,11 +436,11 @@ export const itPages: PageTexts = {
       { kind: "h2", text: "Hosting" },
       {
         kind: "p",
-        text: "Il sito è ospitato da Netlify, Inc. negli Stati Uniti. Come ogni server web, a ogni visita Netlify registra dati tecnici come indirizzo IP, ora, pagina visitata e browser. Servono al funzionamento sicuro e non vengono collegati ad altri dati.",
+        text: "Il sito è ospitato su un server di netcup GmbH a Norimberga, in Germania. Come ogni server web, a ogni visita il server registra dati tecnici come indirizzo IP, ora, pagina visitata e browser. Servono al funzionamento sicuro e non vengono collegati ad altri dati.",
       },
       {
         kind: "p",
-        text: "Questi dati possono essere trattati negli Stati Uniti. Netlify è certificata secondo lo Swiss-U.S. Data Privacy Framework, che il Consiglio federale riconosce come protezione adeguata dei dati. Maggiori informazioni nel [Trust Center di Netlify](https://www.netlify.com/trust-center/).",
+        text: "Questi dati restano in Germania. La Svizzera riconosce la Germania come Paese con una protezione adeguata dei dati.",
       },
       { kind: "h2", text: "Responsabile" },
       {

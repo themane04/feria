@@ -414,11 +414,11 @@ export const rmPages: PageTexts = {
       { kind: "h2", text: "Hosting" },
       {
         kind: "p",
-        text: "La website è tar Netlify, Inc. en ils Stadis Unids. Sco mintga server web protocollescha Netlify tar mintga visita indicaziuns tecnicas sco adressa IP, temp, pagina visitada e navigatur. Ellas servan a la gestiun segira e na vegnan betg collegadas cun autras datas.",
+        text: "La website è sin in server da la netcup GmbH a Nürnberg, en la Germania. Sco mintga server web protocollescha el tar mintga visita indicaziuns tecnicas sco adressa IP, temp, pagina visitada e navigatur. Ellas servan a la gestiun segira e na vegnan betg collegadas cun autras datas.",
       },
       {
         kind: "p",
-        text: "Questas indicaziuns pon vegnir elavuradas en ils Stadis Unids. Netlify è certifitgà tenor il Swiss-U.S. Data Privacy Framework, che il Cussegl federal renconuscha sco protecziun da datas adequata. Dapli en il [Trust Center da Netlify](https://www.netlify.com/trust-center/).",
+        text: "Questas indicaziuns restan en la Germania. La Svizra renconuscha la Germania sco pajais cun protecziun da datas adequata.",
       },
       { kind: "h2", text: "Responsabel" },
       {

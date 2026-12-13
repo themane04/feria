@@ -395,11 +395,11 @@ export const dePages: PageTexts = {
       { kind: "h2", text: "Hosting" },
       {
         kind: "p",
-        text: "Die Website liegt bei Netlify, Inc. in den USA. Wie jeder Webserver protokolliert Netlify beim Aufruf technische Angaben wie IP-Adresse, Zeitpunkt, aufgerufene Seite und Browser. Sie dienen dem sicheren Betrieb und werden nicht mit anderen Daten verknüpft.",
+        text: "Die Website liegt auf einem Server der netcup GmbH in Nürnberg, Deutschland. Wie jeder Webserver protokolliert er beim Aufruf technische Angaben wie IP-Adresse, Zeitpunkt, aufgerufene Seite und Browser. Sie dienen dem sicheren Betrieb und werden nicht mit anderen Daten verknüpft.",
       },
       {
         kind: "p",
-        text: "Diese Angaben können in den USA bearbeitet werden. Netlify ist unter dem Swiss-U.S. Data Privacy Framework zertifiziert, das der Bundesrat als angemessenen Datenschutz anerkennt. Mehr dazu im [Trust Center von Netlify](https://www.netlify.com/trust-center/).",
+        text: "Diese Angaben bleiben in Deutschland. Die Schweiz anerkennt Deutschland als Land mit angemessenem Datenschutz.",
       },
       { kind: "h2", text: "Verantwortlich" },
       {
