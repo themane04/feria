@@ -13,6 +13,7 @@ import { extraFreeDays } from "./extraFreeDays";
 import { findCandidateBlocks, type CandidateBlock } from "./findCandidateBlocks";
 import { optimizePlan } from "./optimizePlan";
 import { planYear } from "./planYear";
+import { spreadBlocks } from "./spreadBlocks";
 import type { DayKind, PlannerDay } from "./types";
 
 /**
@@ -45,6 +46,14 @@ const plan = (code: string, year: number, vacationDays: number): ReturnType<type
  */
 const scoreOf = (blocks: readonly { freeDays: number }[]): number =>
   blocks.reduce((sum, block) => sum + extraFreeDays(block.freeDays), 0);
+
+/**
+ * Whether a block has days in July or August of its year.
+ * @param block - The block.
+ * @returns True if part of it is in the summer.
+ */
+const inSummer = (block: { start: IsoDate; end: IsoDate }): boolean =>
+  block.start <= `${block.start.slice(0, 4)}-08-31` && block.end >= `${block.start.slice(0, 4)}-07-01`;
 
 describe("buildPlannerDays", () => {
   it("covers December before to January after and classifies days", () => {
@@ -113,6 +122,45 @@ describe("optimizePlan", () => {
     const { blocks } = plan("ZH", 2027, 20).plan;
     expect(blocks.every((block) => block.freeDays >= 4)).toBe(true);
     expect(blocks.find((block) => block.holidayIds.includes("karfreitag"))?.freeDays).toBeGreaterThanOrEqual(10);
+  });
+
+  it("spreads a big budget over the year and keeps a summer break", () => {
+    const { blocks } = plan("BE", 2027, 35).plan;
+    expect(blocks.some(inSummer)).toBe(true);
+    const januaryWithoutHoliday = blocks.filter(
+      (block) => block.start.slice(5, 7) === "01" && block.holidayIds.length === 0,
+    );
+    expect(januaryWithoutHoliday).toEqual([]);
+  });
+
+  it("spreads blocks without changing their length or cost", () => {
+    const region = regionOf("BE");
+    const days = buildPlannerDays(
+      2027,
+      [2026, 2027, 2028]
+        .flatMap((year) => resolveHolidays(region, year))
+        .filter((holiday) => defaultActiveIds(resolveHolidays(region, 2027)).has(holiday.id)),
+    );
+    const candidates = findCandidateBlocks(days, 2027, 20);
+    const twoWeeks = candidates.filter((candidate) => candidate.cost === 20 && candidate.freeDays === 16);
+    const first = twoWeeks[0];
+    const second = twoWeeks.find((candidate) => first !== undefined && candidate.startIndex > first.endIndex + 1);
+    if (first === undefined || second === undefined) throw new Error("No two-week blocks found");
+
+    const spread = spreadBlocks(days, candidates, [first, second]);
+    /**
+     * The lengths and costs of some blocks, in a fixed order.
+     * @param blocks - The blocks.
+     * @returns One "cost/freeDays" entry per block.
+     */
+    const shape = (blocks: readonly CandidateBlock[]): string[] =>
+      blocks.map((block) => `${block.cost}/${block.freeDays}`).toSorted((a, b) => a.localeCompare(b));
+    expect(shape(spread)).toEqual(shape([first, second]));
+    expect(
+      spread.some((block) => inSummer({ start: days[block.startIndex]!.date, end: days[block.endIndex]!.date })),
+    ).toBe(true);
+    const [earlier, later] = spread;
+    expect(earlier !== undefined && later !== undefined && earlier.endIndex + 1 < later.startIndex).toBe(true);
   });
 
   it("finds the true optimum on a small calendar (checked by brute force)", () => {

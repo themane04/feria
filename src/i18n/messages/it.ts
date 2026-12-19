@@ -394,6 +394,7 @@ export const itPages: PageTexts = {
           "Il fine settimana sei comunque libero. Un periodo conta quindi solo i giorni oltre un normale fine settimana: un venerdì libero porta un giorno, il Giovedì santo prima di Pasqua tre. Così il pianificatore preferisce vere vacanze attorno ai giorni festivi invece di tanti fine settimana lunghi.",
           "Tra tutti i periodi possibili, il pianificatore sceglie la combinazione con più giorni di questo tipo per il tuo saldo. A parità, prende quella con meno giorni di vacanza.",
           "Un periodo richiede al massimo dieci giorni di vacanza, cioè due settimane lavorative. Può superare Capodanno, ma i giorni di vacanza cadono nell’anno scelto.",
+          "I periodi che non dipendono da nessun giorno festivo vengono distribuiti sull’anno, e il più lungo cade a luglio o agosto se lì non c’è ancora nessun periodo. Questo non cambia né i giorni liberi né i giorni di vacanza.",
         ],
       },
       { kind: "h2", text: "Che cos’è un ponte" },

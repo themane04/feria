@@ -389,6 +389,7 @@ export const frPages: PageTexts = {
           `Le week-end, tu es de toute façon en congé. Une période ne compte donc que les jours au-delà d’un week-end normal${NBSP}: un vendredi de congé rapporte un jour, le Jeudi saint avant Pâques trois. Ainsi, le planificateur privilégie de vraies vacances autour des jours fériés plutôt que beaucoup de longs week-ends.`,
           "Parmi toutes les périodes possibles, le planificateur choisit la combinaison qui donne le plus de ces jours pour ton solde. À égalité, il prend celle qui demande le moins de jours de vacances.",
           "Une période demande au plus dix jours de vacances, soit deux semaines de travail. Elle peut passer le Nouvel An, mais les jours de vacances tombent dans l’année choisie.",
+          "Les périodes qui ne dépendent d’aucun jour férié sont réparties sur l’année, et la plus longue tombe en juillet ou en août s’il n’y a pas encore de période à ce moment-là. Cela ne change ni les jours de congé ni les jours de vacances.",
         ],
       },
       { kind: "h2", text: "Qu’est-ce qu’un pont" },

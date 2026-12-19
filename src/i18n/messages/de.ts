@@ -353,6 +353,7 @@ export const dePages: PageTexts = {
           "Ein Wochenende hast du sowieso frei. Ein Block zählt darum nur die Tage, die über ein normales Wochenende hinausgehen: Ein freier Freitag bringt einen Tag, der Gründonnerstag vor Ostern drei. So bevorzugt der Planer richtige Ferien rund um die Feiertage statt vieler langer Wochenenden.",
           "Aus allen möglichen Blöcken wählt der Planer die Kombination mit den meisten solchen Tagen für dein Guthaben. Bei Gleichstand nimmt er die mit weniger Ferientagen.",
           "Ein Block braucht höchstens zehn Ferientage, also zwei Arbeitswochen. Er darf über Neujahr gehen, die Ferientage liegen aber im gewählten Jahr.",
+          "Blöcke, die an keinem Feiertag hängen, verteilt der Planer übers Jahr, und der längste davon kommt in den Juli oder August, wenn noch kein Block dort liegt. An den freien Tagen und den Ferientagen ändert das nichts.",
         ],
       },
       { kind: "h2", text: "Was ein Brückentag ist" },

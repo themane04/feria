@@ -1,5 +1,6 @@
 import { extraFreeDays } from "./extraFreeDays";
 import { findCandidateBlocks, type CandidateBlock } from "./findCandidateBlocks";
+import { spreadBlocks } from "./spreadBlocks";
 import { toBlock } from "./toBlock";
 import type { Block, Plan, PlannerDay } from "./types";
 
@@ -46,7 +47,8 @@ const mergeTouching = (days: readonly PlannerDay[], chosen: readonly CandidateBl
 /**
  * Finds the best vacation plan for a budget: the blocks with the most free days beyond ordinary weekends (see
  * `extraFreeDays`), cheapest on a tie. Weighted interval scheduling with a budget (knapsack), solved exactly with
- * dynamic programming in half-day units.
+ * dynamic programming in half-day units. Blocks that could just as well sit elsewhere are then spread over the year
+ * (`spreadBlocks`), which leaves the free days and the vacation used unchanged.
  * @param days - Planner days from `buildPlannerDays`.
  * @param year - The planning year; vacation is only taken in this year.
  * @param vacationDays - Vacation budget in days, half days allowed.
@@ -93,10 +95,7 @@ export const optimizePlan = (days: readonly PlannerDay[], year: number, vacation
     }
   }
 
-  const blocks = mergeTouching(
-    days,
-    chosen.toSorted((a, b) => a.startIndex - b.startIndex),
-  );
+  const blocks = mergeTouching(days, spreadBlocks(days, sorted, chosen));
   return {
     blocks,
     vacationDaysUsed: blocks.reduce((sum, block) => sum + block.vacationDays, 0),

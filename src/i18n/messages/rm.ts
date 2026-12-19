@@ -372,6 +372,7 @@ export const rmPages: PageTexts = {
           "La fin d’emna has ti en mintga cas liber. Ina perioda quinta perquai mo ils dis che van sur ina fin d’emna normala ora: in venderdi liber porta in di, la Gievgia sontga avant Pasca trais. Uschia preferescha il planisader vairas vacanzas enturn ils dis da festa empè da bleras fins d’emna lungas.",
           "Ord tut las periodas pussaivlas tscherna il planisader la cumbinaziun cun ils pli blers da quests dis per tes saldo. Sche duas èn tuttina bunas, prenda el quella cun main dis da vacanzas.",
           "Ina perioda dovra maximalmain diesch dis da vacanzas, quai èn duas emnas da lavur. Ella dastga ir sur Bumaun, ils dis da vacanzas èn dentant en l’onn tschernì.",
+          "Periodas che na dependan betg d’in di da festa reparta il planisader sur l’onn, e la pli lunga croda en fanadur u avust, sche là n’è anc nagina perioda. Quai na mida ni ils dis libers ni ils dis da vacanzas.",
         ],
       },
       { kind: "h2", text: "Tge ch’in di da punt è" },

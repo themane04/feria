@@ -27,7 +27,7 @@ Sources and the date of the last check are listed on the site's methodology page
 
 ## How the planner decides
 
-A block of free days starts right after and ends right before a working day. Since the weekend is free anyway, a block is worth the days beyond an ordinary weekend: a lone Friday off gains one day, Maundy Thursday before Easter gains three. The planner picks the combination of blocks with the most such days for the budget (at most ten vacation days per block), solved exactly with dynamic programming over half-day units. A brute-force test checks that the result is optimal.
+A block of free days starts right after and ends right before a working day. Since the weekend is free anyway, a block is worth the days beyond an ordinary weekend: a lone Friday off gains one day, Maundy Thursday before Easter gains three. The planner picks the combination of blocks with the most such days for the budget (at most ten vacation days per block), solved exactly with dynamic programming over half-day units. A brute-force test checks that the result is optimal. Blocks that don't depend on a holiday are then spread over the year, with the longest one in July or August if no block is there yet; they only move to a block of the same length and cost, so the plan stays optimal.
 
 ## Development
 
