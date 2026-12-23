@@ -419,7 +419,7 @@ export const frPages: PageTexts = {
       { kind: "h2", text: "Ce qui reste dans ton navigateur" },
       {
         kind: "p",
-        text: "Le canton, les jours de vacances et les jours fériés que tu règles figurent uniquement dans l’adresse de la page, pour que tu puisses enregistrer ou partager ton plan sous forme de lien. Le planificateur calcule dans ton navigateur et n’envoie rien à un serveur.",
+        text: "Le canton, les jours de vacances et les jours fériés que tu règles figurent uniquement dans l’adresse de la page, pour que tu puisses enregistrer ou partager ton plan sous forme de lien. Le planificateur calcule dans ton navigateur. Si tu ouvres un tel lien ou recharges la page, le serveur voit l’adresse complète, comme pour tout site web.",
       },
       {
         kind: "p",
@@ -432,7 +432,7 @@ export const frPages: PageTexts = {
       { kind: "h2", text: "Hébergement" },
       {
         kind: "p",
-        text: "Le site est hébergé sur un serveur de netcup GmbH à Nuremberg, en Allemagne. Comme tout serveur web, il enregistre lors de chaque visite des données techniques comme l’adresse IP, l’heure, la page consultée et le navigateur. Elles servent à l’exploitation sûre du site et ne sont pas liées à d’autres données.",
+        text: "Le site est hébergé sur un serveur de netcup GmbH à Nuremberg, en Allemagne. Comme tout serveur web, il enregistre lors de chaque visite des données techniques comme l’adresse IP, l’heure, la page consultée, le navigateur et la page d’où tu viens. Elles servent à l’exploitation sûre du site et au comptage des visites, et sont supprimées après deux semaines environ. Du comptage, il ne reste que des totaux, par exemple les visites par jour et par pays, qui ne permettent pas de te reconnaître.",
       },
       {
         kind: "p",

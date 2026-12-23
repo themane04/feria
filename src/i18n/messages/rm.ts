@@ -402,7 +402,7 @@ export const rmPages: PageTexts = {
       { kind: "h2", text: "Tge che resta en il navigatur" },
       {
         kind: "p",
-        text: "Chantun, dis da vacanzas e dis da festa che ti tschernas stattan mo en l’adressa da la pagina, uschia che ti pos memorisar u parter tes plan sco colliaziun. Il planisader quinta en tes navigatur e na trametta nagut a nagin server.",
+        text: "Chantun, dis da vacanzas e dis da festa che ti tschernas stattan mo en l’adressa da la pagina, uschia che ti pos memorisar u parter tes plan sco colliaziun. Il planisader quinta en tes navigatur. Sche ti avras ina tala colliaziun u chargias da nov la pagina, vesa il server l’entira adressa, sco tar mintga website.",
       },
       {
         kind: "p",
@@ -415,7 +415,7 @@ export const rmPages: PageTexts = {
       { kind: "h2", text: "Hosting" },
       {
         kind: "p",
-        text: "La website è sin in server da la netcup GmbH a Nürnberg, en la Germania. Sco mintga server web protocollescha el tar mintga visita indicaziuns tecnicas sco adressa IP, temp, pagina visitada e navigatur. Ellas servan a la gestiun segira e na vegnan betg collegadas cun autras datas.",
+        text: "La website è sin in server da la netcup GmbH a Nürnberg, en la Germania. Sco mintga server web protocollescha el tar mintga visita indicaziuns tecnicas sco adressa IP, temp, pagina visitada, navigatur e la pagina d’onda che ti vegns. Ellas servan a la gestiun segira ed a dumbrar las visitas e vegnan stizzadas suenter circa duas emnas. Da la dumbraziun restan mo summas, per exempel visitas per di e pajais, che na permettan betg da t’enconuscher.",
       },
       {
         kind: "p",

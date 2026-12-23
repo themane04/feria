@@ -424,7 +424,7 @@ export const itPages: PageTexts = {
       { kind: "h2", text: "Cosa resta nel browser" },
       {
         kind: "p",
-        text: "Il cantone, i giorni di vacanza e i giorni festivi che imposti si trovano solo nell’indirizzo della pagina, così puoi salvare o condividere il tuo piano come link. Il pianificatore calcola nel tuo browser e non invia nulla a un server.",
+        text: "Il cantone, i giorni di vacanza e i giorni festivi che imposti si trovano solo nell’indirizzo della pagina, così puoi salvare o condividere il tuo piano come link. Il pianificatore calcola nel tuo browser. Se apri un link di questo tipo o ricarichi la pagina, il server vede l’indirizzo completo, come per ogni sito web.",
       },
       {
         kind: "p",
@@ -437,7 +437,7 @@ export const itPages: PageTexts = {
       { kind: "h2", text: "Hosting" },
       {
         kind: "p",
-        text: "Il sito è ospitato su un server di netcup GmbH a Norimberga, in Germania. Come ogni server web, a ogni visita il server registra dati tecnici come indirizzo IP, ora, pagina visitata e browser. Servono al funzionamento sicuro e non vengono collegati ad altri dati.",
+        text: "Il sito è ospitato su un server di netcup GmbH a Norimberga, in Germania. Come ogni server web, a ogni visita registra dati tecnici come indirizzo IP, ora, pagina visitata, browser e la pagina da cui arrivi. Servono al funzionamento sicuro e a contare le visite, e vengono cancellati dopo circa due settimane. Del conteggio restano solo totali, per esempio le visite per giorno e Paese, dai quali non è possibile riconoscerti.",
       },
       {
         kind: "p",
